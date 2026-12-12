@@ -2,9 +2,11 @@
 
 > Audit terbaru: fitur data siswa, guru, kelas/rombel, mata pelajaran, laporan,
 > dan pratinjau cetak berjalan client-side. Jadwal, presensi, nilai, dan
-> pengaturan belum menjadi alur fungsional. QA browser untuk alur utama selesai;
-> publikasi GitHub terblokir karena Git CLI tidak tersedia dan aset/riwayat
-> belum dapat diverifikasi. Lihat README untuk batasan dan status keamanan.
+> pengaturan belum menjadi alur fungsional. QA browser untuk alur utama selesai.
+> GitHub Pages telah dibangun dari `main:/` dan tersedia di
+> https://revanzarifadil-ops.github.io/siakad-admin-sman66-jakarta/. Repository
+> dan website bersifat publik atas persetujuan pemilik. Lihat README untuk
+> batasan dan status keamanan.
 
 ## PROJECT
 
@@ -203,10 +205,11 @@ laporan, dan pratinjau cetak. Jadwal, presensi, nilai, dan pengaturan belum
 diimplementasikan sebagai alur fungsional.
 
 Git dan GitHub CLI terpasang serta autentikasi HTTPS berhasil. Repository
-`siakad-admin-sman66-jakarta` dibuat PRIVATE dan remote `origin` dikonfigurasi.
-Snapshot publikasi disiapkan sebagai commit awal mandiri pada `main`, tanpa
-membawa riwayat `master`; branch `master` beserta dua commit lamanya tetap
-utuh secara lokal. Riwayat lama memuat alamat email pribadi penulis serta lima
-screenshot dan satu logo yang tracked. Snapshot baru mengecualikan `design/`
-dan menggunakan ikon akademik generik. Pertahankan visibilitas PRIVATE sampai
-hak penggunaan seluruh aset dan metadata riwayat lama diverifikasi.
+`siakad-admin-sman66-jakarta` bersifat PUBLIC atas persetujuan pemilik; Pages
+dikonfigurasi dari branch `main`, folder `/`, dan build berhasil. `index.html`
+di root mengarahkan ke `src/login.html` menggunakan path relatif. Snapshot
+remote berisi dua commit yang dimulai dari root commit mandiri, tanpa membawa
+riwayat `master`. Branch `master` beserta dua commit lamanya tetap utuh secara
+lokal; riwayat tersebut memuat email pribadi penulis serta screenshot dan logo
+yang tidak diverifikasi, sehingga tidak diunggah. Snapshot remote mengecualikan
+`design/` dan memakai ikon akademik generik.

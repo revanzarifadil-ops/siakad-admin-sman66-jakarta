@@ -1,10 +1,10 @@
 ﻿# ROADMAP SIAKAD SMAN 66 JAKARTA
 
 > Status saat audit: fitur data master, laporan, dan cetak tersedia sebagai
-> prototype client-side. QA browser alur utama selesai. Publikasi GitHub
-> terblokir karena Git CLI tidak tersedia dan screenshot/aset serta metadata
-> riwayat belum diverifikasi. Jadwal, presensi, nilai, dan pengaturan tetap
-> menjadi pekerjaan lanjutan.
+> prototype client-side. QA browser alur utama selesai. GitHub Pages dibangun
+> dari branch `main` dan folder root. Repository serta website publik atas
+> persetujuan pemilik. Jadwal, presensi, nilai, dan pengaturan tetap menjadi
+> pekerjaan lanjutan.
 
 PHASE 0
 Design & Planning
@@ -83,12 +83,11 @@ Do not skip phases unless explicitly instructed.
 - Node.js/npm: tidak tersedia dan proyek tidak memiliki `package.json`; tidak
   ada build/lint/npm audit yang dapat dijalankan.
 - Git: CLI dan autentikasi HTTPS tersedia. Branch `master` dengan dua commit
-  lama dipertahankan lokal; publikasi memakai snapshot awal mandiri di `main`.
-- GitHub: repository target PRIVATE dan remote `origin` terkonfigurasi.
-  Snapshot bersih mengecualikan folder `design/` dan metadata riwayat lama;
-  pertahankan PRIVATE sampai hak aset/riwayat lama diverifikasi.
-- Sebelum publikasi: sanitasi screenshot yang memuat contoh identitas/kontak/
-  foto dan klaim integrasi bergaya nyata; verifikasi hak aset dan metadata
-  penulis commit. Lima screenshot dan satu logo sudah tracked dalam riwayat;
-  `.gitignore` tidak menghapusnya. Pilih visibilitas private bila masih ada
-  keraguan.
+  lama dipertahankan lokal; `main` remote memakai snapshot awal mandiri dan
+  satu commit entry point Pages.
+- GitHub: repository `siakad-admin-sman66-jakarta` bersifat PUBLIC atas
+  persetujuan pemilik. GitHub Pages aktif dari `main:/` dan build berhasil:
+  https://revanzarifadil-ops.github.io/siakad-admin-sman66-jakarta/
+- Keamanan publikasi: snapshot remote mengecualikan `design/`, duplikat
+  bertingkat, dan riwayat `master`; hanya ikon akademik generik yang disertakan.
+  Jangan push atau gabungkan riwayat lama sebelum metadata dan asetnya ditinjau.

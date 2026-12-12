@@ -39,15 +39,18 @@ Aset CDN memerlukan koneksi internet.
 
 ## Menjalankan
 
-1. Sajikan folder proyek melalui server web statis (misalnya ekstensi Live
-   Server di VS Code) atau buka `src/login.html` langsung di browser.
+1. Buka website yang dipublikasikan di
+   [GitHub Pages](https://revanzarifadil-ops.github.io/siakad-admin-sman66-jakarta/),
+   atau sajikan folder proyek melalui server web statis (misalnya ekstensi Live
+   Server di VS Code) dan buka `index.html`.
 2. Pada halaman login, gunakan username `admin` dan isi kolom kata sandi dengan
    teks apa pun untuk masuk ke mode demo.
 3. Setelah masuk, navigasikan melalui menu samping.
 
 Login hanya membuat penanda sesi di `sessionStorage`; username dan kata sandi
 tidak divalidasi oleh layanan autentikasi. Jangan gunakan pola ini untuk
-autentikasi produksi.
+autentikasi produksi. Repository dan website Pages bersifat PUBLIC; siapa pun
+dapat melihat source code dan membuka website. Login demo bukan pembatas akses.
 
 ## Data dan batasan
 
@@ -64,6 +67,7 @@ autentikasi produksi.
 
 ```text
 .
+├── index.html              # Entry point GitHub Pages, mengarah ke src/login.html
 ├── design/                 # Referensi lokal, dikecualikan sampai aset diverifikasi
 ├── docs/                   # Perancangan, status proyek, dan roadmap
 └── src/
@@ -90,15 +94,13 @@ Prototype/tugas akademik; belum siap produksi. Tidak ada backend, kontrol akses
 server, audit trail, sinkronisasi Dapodik, atau penyimpanan aman. Semua logika
 dan data client-side dapat diperiksa atau diubah pengguna browser.
 
-Screenshot tidak ditampilkan di README karena aset desain belum layak untuk
-publikasi. Beberapa gambar referensi memuat identitas, nomor, kontak, foto, dan
-klaim integrasi bergaya nyata yang belum diverifikasi sebagai data fiktif atau
-memiliki izin penggunaan. Aplikasi menggunakan ikon akademik generik; gambar
-sekolah dan logo asli tetap lokal. `.gitignore` mencegah aset baru di
-`/design/` ikut ter-stage secara tidak sengaja, tetapi tidak mengeluarkan file
-yang sudah tracked. Beberapa gambar referensi sudah tercatat di riwayat Git;
-file asli tetap dipertahankan. Tinjau index dan riwayat sebelum commit/push,
-dan jangan jadikan repository publik sebelum semua aset serta hak penggunaannya
-terverifikasi.
+Screenshot dan aset referensi desain tidak disertakan pada snapshot publik;
+beberapa aset lokal belum diverifikasi untuk publikasi. Aplikasi memakai ikon
+akademik generik, bukan logo resmi sekolah. Snapshot `main` dimulai dari root
+commit baru dan tidak membawa riwayat lama. Branch `master` lokal yang memuat
+metadata penulis dan aset historis tetap dipertahankan lokal, tidak diunggah;
+jangan push atau menggabungkan riwayat tersebut sebelum ditinjau. `.gitignore`
+mencegah aset baru di `/design/` ikut ter-stage secara tidak sengaja, tetapi
+tidak menghapus file yang sudah tracked.
 
 Belum ada file lisensi; hak penggunaan ulang source dan aset belum dinyatakan.
