@@ -73,6 +73,7 @@
     .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 163, 224, 0.5); }
   </style>
+  <link rel="stylesheet" href="assets/css/app-responsive.css" />
 </head>
 
 <body class="bg-[#f2f6fc] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden"
@@ -186,9 +187,9 @@
   <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
 
     <!-- 2. TOP COMMAND BAR (Floating glass bar) -->
-    <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+    <header class="app-header glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
       <!-- Left: Institutional Branding -->
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="app-header-brand flex items-center gap-3 shrink-0">
         <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
         <div class="hidden md:block">
           <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
@@ -201,7 +202,7 @@
       </div>
 
       <!-- Center: Global Search Pill -->
-      <div class="flex-1 max-w-md mx-2 min-w-0">
+      <div class="app-header-search flex-1 max-w-md mx-2 min-w-0">
         <div class="relative flex items-center">
           <span class="material-symbols-outlined text-slate-400 absolute left-3.5 text-[18px]">search</span>
           <input class="w-full pl-9 pr-14 py-2 rounded-xl text-xs bg-white/70 hover:bg-white/90 focus:bg-white border border-slate-200/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 text-slate-800 placeholder-slate-400 transition-all"
@@ -213,7 +214,7 @@
       </div>
 
       <!-- Right: Status Badges, Notification, Profile -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="app-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Academic Cycle Pill -->
         <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/80 border border-slate-200/60 text-[11px]">
           <span class="font-bold text-slate-800">2026/2027</span>
@@ -227,13 +228,13 @@
           Data Lokal Demo
         </div>
         <!-- Notification Bell -->
-        <button class="relative p-2 rounded-xl bg-white/70 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-200/60 shadow-xs transition-all" aria-label="Notifikasi">
+        <button type="button" disabled aria-disabled="true" title="Notifikasi belum tersedia dalam demo" class="relative p-2 rounded-xl bg-white/70 text-slate-400 border border-slate-200/60 shadow-xs cursor-not-allowed opacity-60" aria-label="Notifikasi">
           <span class="material-symbols-outlined text-[20px]">notifications</span>
           <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
         </button>
         <div class="h-6 w-[1px] bg-slate-200/70 mx-1 hidden sm:block"></div>
         <!-- Admin Profile Chip -->
-        <div class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl bg-white/70 hover:bg-white border border-slate-200/60 shadow-xs cursor-pointer transition-all">
+        <div class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl bg-white/70 border border-slate-200/60 shadow-xs">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold text-xs flex items-center justify-center shadow-xs">AA</div>
           <div class="text-left hidden sm:block">
             <p class="text-xs font-bold text-slate-900 leading-tight">Admin Akademik</p>
@@ -548,9 +549,9 @@
           <div class="relative group">
             <div class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></div>
             <div class="p-3.5 rounded-2xl bg-white/60 hover:bg-white border border-slate-100 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-start gap-3">
+              <div class="flex items-start gap-3 min-w-0">
                 <div class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 font-mono text-[11px] font-bold shrink-0 tabular-nums">07:00 - 08:30</div>
-                <div>
+                <div class="min-w-0 flex-1">
                   <h4 class="text-xs font-bold text-slate-800">Upacara &amp; Literasi Pagi</h4>
                   <p class="text-[11px] text-slate-500">Seluruh Civitas Akademika SMAN 66</p>
                 </div>
@@ -567,14 +568,14 @@
             <div class="absolute -left-6 sm:-left-8 top-2 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-brand-200 animate-ping"></div>
             <div class="absolute -left-6 sm:-left-8 top-2 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-brand-200"></div>
             <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50/90 to-white border-2 border-brand-300 shadow-sm transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-start gap-3">
+              <div class="flex items-start gap-3 min-w-0">
                 <div class="px-2.5 py-1.5 rounded-lg bg-brand-500 text-white font-mono text-[11px] font-extrabold shrink-0 shadow-xs tabular-nums">08:30 - 10:00</div>
-                <div>
+                <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2 flex-wrap">
                     <h4 class="text-xs font-bold text-slate-900">Matematika Peminatan</h4>
                     <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-brand-100 text-brand-800 border border-brand-200">XII MIPA 1</span>
                   </div>
-                  <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-600">
+                  <div class="flex items-center flex-wrap gap-2 mt-1 text-[11px] text-slate-600">
                     <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold text-[9px] flex items-center justify-center">BS</span>
                     <span>Guru Demo 03</span>
                     <span class="text-slate-300">•</span>
@@ -596,9 +597,9 @@
           <div class="relative group">
             <div class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-white"></div>
             <div class="p-3.5 rounded-2xl bg-white/60 hover:bg-white border border-slate-100 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-start gap-3">
+              <div class="flex items-start gap-3 min-w-0">
                 <div class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] font-bold shrink-0 tabular-nums">10:15 - 11:45</div>
-                <div>
+                <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2 flex-wrap">
                     <h4 class="text-xs font-bold text-slate-800">Fisika Terapan</h4>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700">XI MIPA 3</span>
@@ -617,9 +618,9 @@
           <div class="relative group">
             <div class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-white"></div>
             <div class="p-3.5 rounded-2xl bg-white/60 hover:bg-white border border-slate-100 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-start gap-3">
+              <div class="flex items-start gap-3 min-w-0">
                 <div class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] font-bold shrink-0 tabular-nums">12:30 - 14:00</div>
-                <div>
+                <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2 flex-wrap">
                     <h4 class="text-xs font-bold text-slate-800">Bahasa Indonesia</h4>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-brand-700">X-A</span>
@@ -638,9 +639,9 @@
           <div class="relative group">
             <div class="absolute -left-6 sm:-left-8 top-1.5 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-white"></div>
             <div class="p-3.5 rounded-2xl bg-white/60 hover:bg-white border border-slate-100 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-start gap-3">
+              <div class="flex items-start gap-3 min-w-0">
                 <div class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-[11px] font-bold shrink-0 tabular-nums">14:00 - 15:30</div>
-                <div>
+                <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2 flex-wrap">
                     <h4 class="text-xs font-bold text-slate-800">Projek Penguatan Profil Pelajar Pancasila (P5)</h4>
                     <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-50 text-purple-700">Seluruh Rombel X</span>
@@ -859,5 +860,6 @@
     }
   </script>
 
+  <script src="assets/js/app-interactions.js"></script>
 </body>
 </html>

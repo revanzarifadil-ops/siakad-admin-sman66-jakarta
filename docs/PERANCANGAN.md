@@ -8,8 +8,8 @@
 > Screenshot pada `../design/screenshots/` adalah referensi desain yang belum
 > dibersihkan untuk publikasi. Gambar memuat identitas, nomor, kontak, foto,
 > dan klaim integrasi bergaya nyata yang belum diverifikasi sebagai data
-> fiktif atau memiliki izin penggunaan. Sanitasi dan verifikasi aset sebelum
-> repository dibuat publik.
+> fiktif atau memiliki izin penggunaan. Repository saat ini publik; aset
+> tersebut tetap dikecualikan sampai sanitasi dan hak penggunaannya diverifikasi.
 
 ## 1. Deskripsi Sistem
 

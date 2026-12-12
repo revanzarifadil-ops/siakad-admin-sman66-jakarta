@@ -131,6 +131,7 @@
     }
     .modal-anim { animation: modal-in 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
+  <link rel="stylesheet" href="assets/css/app-responsive.css" />
 </head>
 
 <body class="bg-[#f2f6fc] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden"
@@ -243,9 +244,9 @@
   <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
 
     <!-- 2. TOP COMMAND BAR -->
-    <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+    <header class="app-header glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
       <!-- Left: Institutional Branding -->
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="app-header-brand flex items-center gap-3 shrink-0">
         <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
         <div class="hidden md:block">
           <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
@@ -258,7 +259,7 @@
       </div>
 
       <!-- Center: Global Search Pill -->
-      <div class="flex-1 max-w-md mx-2 min-w-0">
+      <div class="app-header-search flex-1 max-w-md mx-2 min-w-0">
         <div class="relative flex items-center">
           <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[19px] pointer-events-none">search</span>
           <input type="text" id="global-search" placeholder="Cari rombel, wali kelas, atau ruang... (⌘K)"
@@ -269,7 +270,7 @@
       </div>
 
       <!-- Right: Status & User -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="app-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
         <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/70 border border-slate-200/70 text-slate-600 text-xs font-semibold">
           <span class="material-symbols-outlined text-brand-600 text-[16px]">calendar_today</span>
           T.A. 2026/2027 Ganjil
@@ -1581,5 +1582,6 @@
       render();
     })();
   </script>
+  <script src="assets/js/app-interactions.js"></script>
 </body>
 </html>

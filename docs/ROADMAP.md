@@ -12,9 +12,12 @@ STATUS: DONE
 
 PHASE 1
 Audit Stitch Export
+STATUS: DITUNDA
+- Aset desain lokal belum diverifikasi dan tetap dikecualikan dari snapshot GitHub.
 
 PHASE 2
 Master Layout
+STATUS: DONE
 - navigation rail
 - command bar
 - content container
@@ -22,12 +25,15 @@ Master Layout
 
 PHASE 3
 Dashboard
+STATUS: DONE
 
 PHASE 4
 Data Siswa
+STATUS: DONE
 
 PHASE 5
 Client-side CRUD
+STATUS: DONE
 - add
 - edit
 - delete
@@ -51,27 +57,35 @@ STATUS: DONE
 
 PHASE 6
 Form Validation
+STATUS: DONE
 
 PHASE 7
 Laporan Akademik
+STATUS: DONE
 
 PHASE 8
 Print Preview
+STATUS: DONE
 
 PHASE 9
 Chart.js & UI Interactions
+STATUS: DONE
 
 PHASE 10
 Responsive QA
+STATUS: DONE
 
 PHASE 11
 Final QA
+STATUS: DONE
 
 PHASE 12
 GitHub
+STATUS: DONE
 
 PHASE 13
 Vercel
+STATUS: NOT USED — deployment menggunakan GitHub Pages.
 
 RULE:
 Do not skip phases unless explicitly instructed.
@@ -83,8 +97,8 @@ Do not skip phases unless explicitly instructed.
 - Node.js/npm: tidak tersedia dan proyek tidak memiliki `package.json`; tidak
   ada build/lint/npm audit yang dapat dijalankan.
 - Git: CLI dan autentikasi HTTPS tersedia. Branch `master` dengan dua commit
-  lama dipertahankan lokal; `main` remote memakai snapshot awal mandiri dan
-  satu commit entry point Pages.
+  lama dipertahankan lokal; `main` memakai riwayat snapshot mandiri dan tidak
+  membawa riwayat `master`.
 - GitHub: repository `siakad-admin-sman66-jakarta` bersifat PUBLIC atas
   persetujuan pemilik. GitHub Pages aktif dari `main:/` dan build berhasil:
   https://revanzarifadil-ops.github.io/siakad-admin-sman66-jakarta/

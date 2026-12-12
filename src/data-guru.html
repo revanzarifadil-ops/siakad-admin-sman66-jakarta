@@ -142,6 +142,7 @@
       animation: skeleton-shimmer 1.4s ease infinite;
     }
   </style>
+  <link rel="stylesheet" href="assets/css/app-responsive.css" />
 </head>
 
 <body class="bg-[#f2f6fc] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden"
@@ -255,9 +256,9 @@
   <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
 
     <!-- 2. TOP COMMAND BAR -->
-    <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+    <header class="app-header glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
       <!-- Left: Institutional Branding -->
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="app-header-brand flex items-center gap-3 shrink-0">
         <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
         <div class="hidden md:block">
           <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
@@ -270,7 +271,7 @@
       </div>
 
       <!-- Center: Global Search Pill -->
-      <div class="flex-1 max-w-md mx-2 min-w-0">
+      <div class="app-header-search flex-1 max-w-md mx-2 min-w-0">
         <div class="relative flex items-center">
           <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-[19px] pointer-events-none">search</span>
           <input type="text" id="global-search" placeholder="Cari nama, NIP, atau NUPTK... (⌘K)"
@@ -281,7 +282,7 @@
       </div>
 
       <!-- Right: Status & User -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="app-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
         <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/70 border border-slate-200/70 text-slate-600 text-xs font-semibold">
           <span class="material-symbols-outlined text-brand-600 text-[16px]">calendar_today</span>
           T.A. 2026/2027 Ganjil
@@ -316,7 +317,7 @@
           <span class="text-brand-600 font-semibold">Guru &amp; Tenaga Kependidikan</span>
         </nav>
         <h1 class="text-2xl sm:text-[28px] font-bold text-slate-900 tracking-tight leading-tight">Guru &amp; Tenaga Kependidikan</h1>
-        <p class="text-sm text-slate-500 mt-0.5">Kelola data guru dan tenaga kependidikan SMAN 66 Jakarta terintegrasi Dapodik.</p>
+        <p class="text-sm text-slate-500 mt-0.5">Kelola data guru dan tenaga kependidikan SMAN 66 Jakarta dalam mode demo lokal; tidak terhubung ke Dapodik.</p>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
         <button type="button" id="btn-export"
@@ -347,7 +348,7 @@
         </div>
         <div class="mt-3 flex items-center gap-1.5 pt-2.5 border-t border-slate-200/40">
           <span class="material-symbols-outlined text-emerald-500 text-[16px]">check_circle</span>
-          <span id="stat-verify" class="text-xs text-slate-500 font-medium">0% Terverifikasi Dapodik</span>
+          <span id="stat-verify" class="text-xs text-slate-500 font-medium">0% ID Pegawai Sesuai Format</span>
         </div>
       </div>
       <!-- Stat 2: Guru Pengampu -->
@@ -1008,7 +1009,7 @@
         var persen = total ? Math.round((terverifikasi / total) * 100) : 0;
 
         el.statTotal.textContent = total;
-        el.statVerify.textContent = persen + '% Terverifikasi Dapodik';
+        el.statVerify.textContent = persen + '% ID Pegawai Sesuai Format';
         el.statGuru.textContent = guru;
         el.statTendik.textContent = tendik;
         el.statAktif.textContent = aktif;
@@ -1624,5 +1625,6 @@
       render();
     })();
   </script>
+  <script src="assets/js/app-interactions.js"></script>
 </body>
 </html>

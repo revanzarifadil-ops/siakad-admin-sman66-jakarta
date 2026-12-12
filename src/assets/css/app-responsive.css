@@ -1,0 +1,122 @@
+.app-header {
+  flex-wrap: wrap;
+}
+
+.app-header .app-header-search {
+  flex: 1 1 14rem;
+  min-width: 13rem;
+}
+
+@media (max-width: 1023px) {
+  .app-header .app-header-brand > div:nth-child(2) {
+    display: none !important;
+  }
+
+  .app-header .app-header-actions .text-left {
+    display: none !important;
+  }
+
+  .app-header .app-header-search {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    order: 3;
+  }
+}
+
+@media (max-width: 639px) {
+  .app-header {
+    gap: 0.75rem;
+    padding: 0.75rem !important;
+  }
+
+  .app-header .app-header-actions {
+    gap: 0.5rem !important;
+    margin-left: auto;
+  }
+
+  .doc-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .doc-sheet {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 1rem !important;
+  }
+
+  .doc-sheet > header {
+    gap: 0.6rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .doc-sheet > header > div:first-child {
+    flex: 0 0 52px;
+  }
+
+  .doc-sheet > header > div:first-child img {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .doc-sheet > header > div:nth-child(2) {
+    text-align: left;
+  }
+
+  .doc-sheet h1 {
+    font-size: 1rem !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .doc-sheet h2 {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  .doc-sheet > header p {
+    font-size: 0.7rem;
+  }
+
+  .doc-sheet .doc-meta {
+    width: 100%;
+    table-layout: auto;
+  }
+
+  .doc-sheet .doc-meta tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .doc-sheet .doc-meta th,
+  .doc-sheet .doc-meta td {
+    width: auto;
+    padding: 3px 4px;
+    font-size: 0.65rem;
+    overflow-wrap: anywhere;
+  }
+
+  .doc-sheet .overflow-x-auto {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .doc-sheet .doc-table {
+    min-width: 760px;
+  }
+
+  .doc-sheet .grid-cols-3 {
+    gap: 0.35rem;
+  }
+
+  .doc-sheet .grid-cols-3 > * {
+    min-width: 0;
+    padding: 0.4rem;
+  }
+}

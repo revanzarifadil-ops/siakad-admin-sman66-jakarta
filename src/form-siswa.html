@@ -112,6 +112,7 @@
       border-top: 1px solid rgba(226, 232, 240, 0.9);
     }
   </style>
+  <link rel="stylesheet" href="assets/css/app-responsive.css" />
 </head>
 
 <body class="bg-[#f2f6fc] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden"
@@ -225,9 +226,9 @@
   <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
 
     <!-- 2. TOP COMMAND BAR -->
-    <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+    <header class="app-header glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
       <!-- Left: Institutional Branding -->
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="app-header-brand flex items-center gap-3 shrink-0">
         <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
         <div class="hidden md:block">
           <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
@@ -240,7 +241,7 @@
       </div>
 
       <!-- Center: Global Search Pill -->
-      <div class="flex-1 max-w-md mx-2 min-w-0">
+      <div class="app-header-search flex-1 max-w-md mx-2 min-w-0">
         <div class="relative flex items-center">
           <span class="material-symbols-outlined text-slate-400 absolute left-3.5 text-[18px]">search</span>
           <input class="w-full pl-9 pr-14 py-2 rounded-xl text-xs bg-white/70 hover:bg-white/90 focus:bg-white border border-slate-200/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 text-slate-800 placeholder-slate-400 transition-all"
@@ -252,7 +253,7 @@
       </div>
 
       <!-- Right: Status Badges, Notification, Profile -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="app-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
         <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/80 border border-slate-200/60 text-[11px]">
           <span class="font-bold text-slate-800">2026/2027</span>
           <span class="w-1 h-1 rounded-full bg-slate-300"></span>
@@ -266,12 +267,12 @@
           </span>
           Data Lokal Demo
         </div>
-        <button class="relative p-2 rounded-xl bg-white/70 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-200/60 shadow-xs transition-all" aria-label="Notifikasi">
+        <button type="button" disabled aria-disabled="true" title="Notifikasi belum tersedia dalam demo" class="relative p-2 rounded-xl bg-white/70 text-slate-400 border border-slate-200/60 shadow-xs cursor-not-allowed opacity-60" aria-label="Notifikasi">
           <span class="material-symbols-outlined text-[20px]">notifications</span>
           <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
         </button>
         <div class="h-6 w-[1px] bg-slate-200/70 mx-1 hidden sm:block"></div>
-        <div class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl bg-white/70 hover:bg-white border border-slate-200/60 shadow-xs cursor-pointer transition-all">
+        <div class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl bg-white/70 border border-slate-200/60 shadow-xs">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold text-xs flex items-center justify-center shadow-xs">AA</div>
           <div class="text-left hidden sm:block">
             <p class="text-xs font-bold text-slate-900 leading-tight">Admin Akademik</p>
@@ -1121,5 +1122,6 @@
       updateCompleteness();
     })();
   </script>
+  <script src="assets/js/app-interactions.js"></script>
 </body>
 </html>

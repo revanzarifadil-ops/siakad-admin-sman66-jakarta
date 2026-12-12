@@ -48,7 +48,7 @@ design/screenshots/
 
 ## MILESTONE 2 — SLICING & LAYOUTING
 
-Status: BELUM DIMULAI
+Status: SELESAI
 
 Target utama:
 
@@ -189,7 +189,7 @@ Browser QA:
   record QA sementara telah dihapus secara selektif.
 - Filter periode laporan diteruskan ke pratinjau cetak; empty state dan
   predikat laporan diperiksa.
-- Dashboard, mapel, dan laporan diuji pada lebar mobile 390 px tanpa overflow
+- Delapan halaman diuji pada lebar 1440, 1024, 768, dan 390 px tanpa overflow
   horizontal dokumen.
 - Peringatan Tailwind CDN untuk penggunaan produksi muncul; ini expected untuk
   prototype yang memuat Tailwind dari CDN.
@@ -206,10 +206,10 @@ diimplementasikan sebagai alur fungsional.
 
 Git dan GitHub CLI terpasang serta autentikasi HTTPS berhasil. Repository
 `siakad-admin-sman66-jakarta` bersifat PUBLIC atas persetujuan pemilik; Pages
-dikonfigurasi dari branch `main`, folder `/`, dan build berhasil. `index.html`
-di root mengarahkan ke `src/login.html` menggunakan path relatif. Snapshot
-remote berisi dua commit yang dimulai dari root commit mandiri, tanpa membawa
-riwayat `master`. Branch `master` beserta dua commit lamanya tetap utuh secara
-lokal; riwayat tersebut memuat email pribadi penulis serta screenshot dan logo
-yang tidak diverifikasi, sehingga tidak diunggah. Snapshot remote mengecualikan
-`design/` dan memakai ikon akademik generik.
+dikonfigurasi dari branch `main`, folder `/`, dan build sebelumnya berhasil.
+`index.html` di root mengarahkan ke `src/login.html` menggunakan path relatif.
+Branch `main` memakai riwayat snapshot mandiri dan tidak membawa riwayat
+`master`. Branch `master` beserta riwayat lamanya tetap utuh secara lokal;
+riwayat tersebut memuat metadata penulis serta aset historis yang tidak
+diverifikasi, sehingga tidak diunggah. Snapshot remote mengecualikan `design/`
+dan memakai ikon akademik generik.
