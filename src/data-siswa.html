@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="./assets/js/session-guard.js"></script>
+  <title>Data Siswa — SIAKAD SMAN 66 Jakarta</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts: Plus Jakarta Sans + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#00a3e0', /* Official SMAN 66 Emblem Cyan */
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(14, 42, 71, 0.06), 0 1px 2px 0 rgba(255, 255, 255, 0.8) inset',
+            'glass-hover': '0 16px 40px -8px rgba(0, 163, 224, 0.16), 0 1px 2px 0 rgba(255, 255, 255, 0.9) inset',
+            'glow-cyan': '0 0 20px -3px rgba(0, 163, 224, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1; user-select: none;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .glass-rail {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-right: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 163, 224, 0.5); }
+  </style>
+</head>
+
+<body class="bg-[#f2f6fc] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden"
+      style="background: radial-gradient(circle at 10% 15%, rgba(0, 163, 224, 0.12) 0%, transparent 45%), radial-gradient(circle at 90% 70%, rgba(37, 99, 235, 0.08) 0%, transparent 50%), linear-gradient(145deg, #f4f8fd 0%, #eaf1fa 50%, #f1f6fd 100%) fixed;">
+
+  <!-- Ambient glowing orbs for frosted glass refraction -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-24 left-1/4 w-[600px] h-[600px] bg-brand-500/15 rounded-full blur-[110px]"></div>
+    <div class="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-blue-600/10 rounded-full blur-[120px]"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[650px] h-[650px] bg-sky-400/15 rounded-full blur-[125px]"></div>
+  </div>
+
+  <!-- 1. SLIM VERTICAL ICON RAIL NAVIGATION (76px) -->
+  <aside class="w-[76px] h-screen sticky top-0 flex-shrink-0 glass-rail flex flex-col items-center justify-between py-5 z-40 shadow-lg">
+    <!-- Top: School Logo -->
+    <div class="flex flex-col items-center gap-4">
+      <div class="group relative flex items-center justify-center p-1.5 rounded-2xl bg-white/80 shadow-sm border border-white hover:scale-105 transition-transform duration-200">
+        <img alt="Ikon akademik SIAKAD"
+             class="h-[46px] w-auto object-contain"
+             src="assets/img/academic-placeholder.svg"
+             onerror="this.onerror=null; this.src='https://placehold.co/46x46/00a3e0/ffffff?text=66';" />
+        <div class="absolute left-full ml-3 px-3 py-1.5 rounded-xl bg-slate-900/90 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 shadow-xl backdrop-blur-md z-50">
+          SMAN 66 Jakarta
+          <div class="text-[10px] text-brand-300 font-normal">Command Center</div>
+        </div>
+      </div>
+      <div class="w-8 h-[1px] bg-slate-200/70"></div>
+    </div>
+
+    <!-- Center: Slim Icon Navigation -->
+    <nav class="flex flex-col items-center gap-2 my-auto">
+      <!-- 1. Dashboard -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="dashboard.html">
+          <span class="material-symbols-outlined text-[23px]">dashboard</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Dashboard</div>
+      </div>
+      <!-- 2. Siswa (ACTIVE) -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-white bg-gradient-to-tr from-brand-600 to-brand-400 shadow-glow-cyan transition-all duration-200 relative" href="data-siswa.html" aria-current="page">
+          <span class="material-symbols-outlined text-[23px]" style="font-variation-settings: 'FILL' 1;">groups</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-white ring-2 ring-brand-500"></span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Data Siswa</div>
+      </div>
+      <!-- 3. Guru -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-guru.html">
+          <span class="material-symbols-outlined text-[23px]">school</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Guru &amp; Tenaga Pendidik</div>
+      </div>
+      <!-- 4. Kelas -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-kelas.html">
+          <span class="material-symbols-outlined text-[23px]">meeting_room</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Kelas &amp; Rombel</div>
+      </div>
+      <!-- 5. Mata Pelajaran -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-mapel.html">
+          <span class="material-symbols-outlined text-[23px]">menu_book</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Mata Pelajaran</div>
+      </div>
+      <!-- 6. Jadwal -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[23px]">calendar_month</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Jadwal Pelajaran</div>
+      </div>
+      <!-- 7. Presensi -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[23px]">how_to_reg</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Presensi &amp; Absensi</div>
+      </div>
+      <!-- 8. Nilai -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[23px]">grade</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Nilai &amp; Asesmen</div>
+      </div>
+      <!-- 9. Laporan -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="laporan.html">
+          <span class="material-symbols-outlined text-[23px]">analytics</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Laporan Akademik</div>
+      </div>
+    </nav>
+
+    <!-- Bottom: Settings -->
+    <div class="flex flex-col items-center gap-2">
+      <div class="w-8 h-[1px] bg-slate-200/70"></div>
+      <div class="relative group">
+        <a class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[22px]">settings</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Pengaturan Sistem</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
+
+    <!-- 2. TOP COMMAND BAR -->
+    <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+      <!-- Left: Institutional Branding -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
+        <div class="hidden md:block">
+          <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
+            Academic Command Center
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="text-xs font-semibold text-brand-600">SMAN 66 Jakarta</span>
+          </h2>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">Sistem Integrasi Penjaminan Mutu &amp; KBM Kurikulum Merdeka</p>
+        </div>
+      </div>
+
+      <!-- Center: Global Search Pill -->
+      <div class="flex-1 max-w-md mx-2 min-w-0">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-slate-400 absolute left-3.5 text-[18px]">search</span>
+          <input class="w-full pl-9 pr-14 py-2 rounded-xl text-xs bg-white/70 hover:bg-white/90 focus:bg-white border border-slate-200/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 text-slate-800 placeholder-slate-400 transition-all"
+                 placeholder="Cari siswa, NISN, atau kelas..." type="text" aria-label="Pencarian global" />
+          <div class="absolute right-2.5 flex items-center">
+            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-slate-100 border border-slate-200 rounded">⌘K</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Status Badges, Notification, Profile -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/80 border border-slate-200/60 text-[11px]">
+          <span class="font-bold text-slate-800">2026/2027</span>
+          <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+          <span class="text-brand-600 font-semibold">Ganjil</span>
+          <span class="px-1.5 py-0.5 rounded bg-sky-50 text-brand-700 font-medium text-[10px]">Mg-12</span>
+        </div>
+        <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          Data Lokal Demo
+        </div>
+        <button class="relative p-2 rounded-xl bg-white/70 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-200/60 shadow-xs transition-all" aria-label="Notifikasi">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+        </button>
+        <div class="h-6 w-[1px] bg-slate-200/70 mx-1 hidden sm:block"></div>
+        <div class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl bg-white/70 hover:bg-white border border-slate-200/60 shadow-xs cursor-pointer transition-all">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold text-xs flex items-center justify-center shadow-xs">AA</div>
+          <div class="text-left hidden sm:block">
+            <p class="text-xs font-bold text-slate-900 leading-tight">Admin Akademik</p>
+            <p class="text-[10px] text-slate-400 font-medium">Koord. Kurikulum</p>
+          </div>
+          <span class="material-symbols-outlined text-slate-400 text-[16px] hidden sm:block">expand_more</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col min-w-0 space-y-4">
+
+      <!-- BREADCRUMB -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-slate-500 text-xs font-medium flex-wrap">
+        <a class="hover:text-brand-600 transition-colors flex items-center gap-1" href="dashboard.html">
+          <span class="material-symbols-outlined text-[16px]">home</span>
+          SIAKAD
+        </a>
+        <span class="material-symbols-outlined text-[14px] text-slate-300">chevron_right</span>
+        <span class="hover:text-slate-800 cursor-pointer">Data Master</span>
+        <span class="material-symbols-outlined text-[14px] text-slate-300">chevron_right</span>
+        <span class="text-brand-600 font-bold">Data Siswa</span>
+      </nav>
+
+      <!-- PAGE HEADER -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-panel p-4 sm:p-5 rounded-2xl shadow-glass">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Data Siswa</h1>
+            <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-semibold">T.A. 2026/2027</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Kelola dan pantau data peserta didik SMAN 66 Jakarta secara terpusat.</p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Export Data -->
+          <button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 border border-brand-500/30 hover:bg-brand-50 text-slate-800 text-xs font-semibold transition-all duration-150 shadow-sm active:scale-[0.98]" type="button">
+            <span class="material-symbols-outlined text-[18px] text-brand-600">cloud_download</span>
+            <span class="hidden sm:inline">Export Data</span>
+          </button>
+          <!-- + Tambah Siswa -->
+          <a class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white text-xs font-semibold hover:brightness-105 transition-all duration-150 shadow-[0_4px_12px_rgba(0,163,224,0.35)] active:scale-[0.98]" href="form-siswa.html">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            + Tambah Siswa
+          </a>
+        </div>
+      </div>
+
+      <!-- STUDENT SUMMARY STRIP -->
+      <section aria-label="Ringkasan Statistik Siswa" class="glass-panel p-3 sm:p-4 rounded-2xl shadow-glass">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70">
+          <!-- Total Siswa -->
+          <div class="px-4 py-2 flex items-center justify-between group">
+            <div>
+              <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Total Siswa</p>
+              <h2 id="st-total" class="text-lg font-bold text-slate-900 tabular-nums">0</h2>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">groups</span>
+            </div>
+          </div>
+          <!-- Siswa Aktif -->
+          <div class="px-4 py-2 flex items-center justify-between group">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Siswa Aktif</p>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+              <h2 id="st-aktif" class="text-lg font-bold text-emerald-700 tabular-nums">0</h2>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-600 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">verified_user</span>
+            </div>
+          </div>
+          <!-- Siswa Baru -->
+          <div class="px-4 py-2 flex items-center justify-between group">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Siswa Baru</p>
+                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+              </div>
+              <h2 id="st-baru" class="text-lg font-bold text-brand-600 tabular-nums">0</h2>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-brand-500/15 flex items-center justify-center text-brand-500 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">person_add_alt</span>
+            </div>
+          </div>
+          <!-- Nonaktif / Pindah -->
+          <div class="px-4 py-2 flex items-center justify-between group">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Nonaktif / Pindah</p>
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              </div>
+              <h2 id="st-nonaktif" class="text-lg font-bold text-amber-700 tabular-nums">0</h2>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-600 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">transfer_within_a_station</span>
+            </div>
+          </div>
+          <!-- Alumni / Lulus -->
+          <div class="px-4 py-2 flex items-center justify-between group col-span-2 sm:col-span-1">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Alumni / Lulus</p>
+                <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              </div>
+              <h2 id="st-alumni" class="text-lg font-bold text-slate-600 tabular-nums">0</h2>
+            </div>
+            <div class="w-9 h-9 rounded-lg bg-slate-200/70 flex items-center justify-center text-slate-600 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[20px]">history_edu</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA WORKSPACE -->
+      <section class="glass-panel rounded-2xl shadow-glass overflow-hidden flex flex-col min-w-0">
+
+        <!-- Status Tabs -->
+        <div class="p-4 border-b border-slate-200/80 bg-white/40 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div id="status-tabs" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-brand-200/20 overflow-x-auto custom-scrollbar">
+            <button class="tab-status px-3.5 py-1.5 rounded-lg bg-white text-brand-600 font-semibold text-xs shadow-xs border border-white/80 whitespace-nowrap" type="button" data-status="all">
+              Semua <span id="tab-semua" class="ml-1 text-[11px] px-1.5 py-0.2 bg-brand-500/20 text-brand-800 rounded-full">0</span>
+            </button>
+            <button class="tab-status px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs whitespace-nowrap transition-colors" type="button" data-status="Aktif">
+              Aktif <span id="tab-aktif" class="ml-1 text-[11px] px-1.5 py-0.2 bg-emerald-500/15 text-emerald-800 rounded-full font-bold">0</span>
+            </button>
+            <button class="tab-status px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs whitespace-nowrap transition-colors" type="button" data-status="Nonaktif">
+              Nonaktif <span id="tab-nonaktif" class="ml-1 text-[11px] px-1.5 py-0.2 bg-amber-500/15 text-amber-800 rounded-full font-bold">0</span>
+            </button>
+            <button class="tab-status px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs whitespace-nowrap transition-colors" type="button" data-status="Lulus">
+              Lulus <span id="tab-lulus" class="ml-1 text-[11px] px-1.5 py-0.2 bg-slate-200 text-slate-600 rounded-full font-bold">0</span>
+            </button>
+          </div>
+          <!-- Bulk selection indicator -->
+          <div class="flex items-center gap-2 bg-brand-500/10 border border-brand-500/30 px-3 py-1.5 rounded-xl shrink-0">
+            <div class="flex items-center gap-1.5 text-brand-600">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span>
+              <span class="text-xs font-bold"><span id="bulk-count">0</span> siswa dipilih</span>
+            </div>
+            <div class="h-4 w-px bg-brand-500/30 mx-1"></div>
+            <div class="flex items-center gap-1">
+              <button class="px-2 py-0.5 text-[11px] font-semibold text-brand-600 hover:bg-brand-500/20 rounded transition-colors" type="button">Pindah Kelas</button>
+              <button class="px-2 py-0.5 text-[11px] font-semibold text-brand-600 hover:bg-brand-500/20 rounded transition-colors" type="button">Ubah Status</button>
+              <button class="px-2 py-0.5 text-[11px] font-semibold text-brand-600 hover:bg-brand-500/20 rounded transition-colors hidden sm:inline" type="button">Export Terpilih</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="p-4 bg-white/20 border-b border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <!-- Search -->
+          <div class="relative flex-1 min-w-0">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">filter_alt</span>
+            <input id="search-input" class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/70 border border-slate-200/90 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition-all"
+                   placeholder="Cari nama, NISN, atau NIS..." type="text" aria-label="Cari siswa" autocomplete="off" />
+          </div>
+          <!-- Dropdowns -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="filter-kelas" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 cursor-pointer" aria-label="Filter Kelas">
+              <option value="all">Semua Kelas</option>
+            </select>
+            <select id="filter-jk" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 cursor-pointer" aria-label="Filter Jenis Kelamin">
+              <option value="all">Jenis Kelamin</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+            <select id="filter-status" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 cursor-pointer" aria-label="Filter Status">
+              <option value="all">Status Siswa</option>
+              <option value="Aktif">Aktif</option>
+              <option value="Nonaktif">Nonaktif</option>
+              <option value="Pindah">Pindah</option>
+              <option value="Lulus">Lulus</option>
+              <option value="Dikeluarkan">Dikeluarkan</option>
+            </select>
+            <select id="filter-tahun" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30 cursor-pointer" aria-label="Filter Tahun Masuk">
+              <option value="all">Tahun Masuk</option>
+            </select>
+            <button id="btn-filter" class="px-3.5 py-2 rounded-xl bg-brand-500 text-white text-xs font-semibold hover:bg-brand-600 transition-colors shadow-xs" type="button">Filter</button>
+            <button id="btn-reset" class="px-3 py-2 rounded-xl bg-slate-200/60 hover:bg-slate-200 text-slate-600 text-xs font-medium transition-colors" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- Table (overflow-x-auto to prevent horizontal overflow) -->
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-200 text-slate-400 uppercase text-[10px] font-bold tracking-wider">
+                <th class="py-3 px-4 w-10 text-center" scope="col">
+                  <input id="check-all" class="rounded border-slate-300 text-brand-500 focus:ring-brand-500/40 h-4 w-4 cursor-pointer" type="checkbox" aria-label="Pilih semua" />
+                </th>
+                <th class="py-3 px-3" scope="col">NISN</th>
+                <th class="py-3 px-4" scope="col">Nama Siswa</th>
+                <th class="py-3 px-3" scope="col">Kelas</th>
+                <th class="py-3 px-3" scope="col">Jenis Kelamin</th>
+                <th class="py-3 px-3" scope="col">Tahun Masuk</th>
+                <th class="py-3 px-3" scope="col">Status</th>
+                <th class="py-3 px-4 text-center" scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="siswa-body" class="divide-y divide-slate-200/80 text-xs text-slate-800">
+
+              <!-- Baris tabel dirender dinamis oleh assets/js/siswa-data.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination & Table Control Strip -->
+        <div class="p-4 border-t border-slate-200/80 bg-white/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span id="page-info">Menampilkan <strong class="text-slate-900 font-semibold">0</strong> dari <strong class="text-slate-900 font-semibold">0</strong> siswa</span>
+          </div>
+          <div class="flex items-center gap-4 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px]">Tampilkan:</span>
+              <select id="page-size" class="px-2 py-1 rounded-lg bg-white/80 border border-slate-200 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer" aria-label="Baris per halaman">
+                <option value="10" selected>10 / halaman</option>
+                <option value="25">25 / halaman</option>
+                <option value="50">50 / halaman</option>
+                <option value="100">100 / halaman</option>
+              </select>
+            </div>
+            <div id="page-numbers" class="inline-flex items-center gap-1">
+              <button id="btn-prev" class="p-1.5 rounded-lg border border-slate-200 bg-white/70 text-slate-700 hover:bg-slate-100 transition-colors disabled:opacity-50" title="Halaman Sebelumnya" type="button" disabled>
+                <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+              </button>
+              <button id="btn-next" class="p-1.5 rounded-lg border border-slate-200 bg-white/70 text-slate-700 hover:bg-slate-100 transition-colors disabled:opacity-50" title="Halaman Selanjutnya" type="button" disabled>
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="mt-auto pt-3 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 border-t border-slate-200/60">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-600 font-semibold">SMAN 66 Jakarta — Academic Command Center v4.0</span>
+          <span class="hidden sm:inline">•</span>
+          <span class="hidden sm:inline italic text-brand-600">Data disimpan di browser ini</span>
+        </div>
+        <div>Tidak terhubung ke Dapodik atau server sekolah</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div id="modal-overlay" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="glass-panel rounded-2xl shadow-2xl w-full max-w-md overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="p-5 border-b border-slate-200/80 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">delete</span>
+        </div>
+        <div class="min-w-0">
+          <h3 id="modal-title" class="text-base font-bold text-slate-900">Hapus Data Siswa</h3>
+          <p class="text-[11px] text-slate-500">Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+      </div>
+      <div class="p-5 text-sm text-slate-700 leading-relaxed">
+        Yakin ingin menghapus data siswa <strong id="del-nama" class="text-slate-900">-</strong>
+        (NISN <span id="del-nisn" class="font-mono font-semibold text-brand-600">-</span>) dari Data Siswa?
+      </div>
+      <div class="p-4 bg-white/40 border-t border-slate-200/80 flex justify-end gap-2.5">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-white/90 border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all duration-150 shadow-sm active:scale-[0.98]">
+          Batal
+        </button>
+        <button id="modal-confirm" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-rose-600 text-white text-xs font-bold hover:brightness-105 transition-all duration-150 shadow-[0_4px_12px_rgba(244,63,94,0.35)] active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[17px]">delete</span>
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-5 right-5 z-[80] translate-x-[calc(100%+1.25rem)] opacity-0 transition-all duration-300">
+    <div class="glass-panel rounded-2xl shadow-xl px-4 py-3.5 flex items-center gap-3 min-w-[280px] max-w-sm border border-emerald-200/60">
+      <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+      </div>
+      <div class="min-w-0">
+        <p id="toast-title" class="text-sm font-bold text-slate-900">Data diperbarui</p>
+        <p id="toast-msg" class="text-[11px] text-slate-500 truncate">Data siswa berhasil diperbarui.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS: layer data siswa (LocalStorage) + logika halaman -->
+  <script src="./assets/js/siswa-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DB = window.SiswaDB;
+      if (!DB) return; /* modul data tidak tersedia — hentikan */
+
+      /* ================= STATE ================= */
+      var state = {
+        status: 'all',      /* tab aktif */
+        search: '',
+        kelas: 'all',
+        jk: 'all',
+        statusFilter: 'all',
+        tahun: 'all',
+        page: 1,
+        pageSize: 10,
+        checked: {}          /* id -> true (bulk selection) */
+      };
+
+      /* ================= ELEMENTS ================= */
+      var el = {
+        body: document.getElementById('siswa-body'),
+        search: document.getElementById('search-input'),
+        kelas: document.getElementById('filter-kelas'),
+        jk: document.getElementById('filter-jk'),
+        status: document.getElementById('filter-status'),
+        tahun: document.getElementById('filter-tahun'),
+        btnFilter: document.getElementById('btn-filter'),
+        btnReset: document.getElementById('btn-reset'),
+        tabs: document.getElementById('status-tabs'),
+        pageInfo: document.getElementById('page-info'),
+        pageSize: document.getElementById('page-size'),
+        pageNumbers: document.getElementById('page-numbers'),
+        btnPrev: document.getElementById('btn-prev'),
+        btnNext: document.getElementById('btn-next'),
+        checkAll: document.getElementById('check-all'),
+        bulkCount: document.getElementById('bulk-count'),
+        modal: document.getElementById('modal-overlay'),
+        modalConfirm: document.getElementById('modal-confirm'),
+        modalCancel: document.getElementById('modal-cancel'),
+        delNama: document.getElementById('del-nama'),
+        delNisn: document.getElementById('del-nisn'),
+        toast: document.getElementById('toast')
+      };
+      var pendingDeleteId = null;
+
+      /* ================= KONSTAN ================= */
+      var AVATAR_COLORS = [
+        'bg-brand-500/10 text-brand-600',
+        'bg-indigo-100 text-indigo-700',
+        'bg-sky-100 text-sky-700',
+        'bg-emerald-100 text-emerald-700',
+        'bg-violet-100 text-violet-700',
+        'bg-amber-500/20 text-amber-800'
+      ];
+      var STATUS_BADGE = {
+        'Aktif': { cls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30', dot: 'bg-emerald-500' },
+        'Nonaktif': { cls: 'bg-amber-500/15 text-amber-700 border-amber-500/30', dot: 'bg-amber-500' },
+        'Pindah': { cls: 'bg-amber-500/15 text-amber-700 border-amber-500/30', dot: 'bg-amber-500' },
+        'Lulus': { cls: 'bg-slate-200/70 text-slate-600 border-slate-300/60', dot: 'bg-slate-400' },
+        'Dikeluarkan': { cls: 'bg-rose-500/15 text-rose-700 border-rose-500/30', dot: 'bg-rose-500' }
+      };
+      var TAB_ACTIVE = 'bg-white text-brand-600 font-semibold shadow-xs border border-white/80';
+      var TAB_IDLE = 'text-slate-600 hover:text-slate-900 font-medium';
+
+      /* ================= UTILITIES ================= */
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function initials(nama) {
+        return String(nama || '?').split(/\s+/).filter(Boolean).slice(0, 2)
+          .map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+      }
+
+      function fmt(n) {
+        return n.toLocaleString('id-ID');
+      }
+
+      function showToast(title, msg) {
+        document.getElementById('toast-title').textContent = title;
+        document.getElementById('toast-msg').textContent = msg;
+        el.toast.classList.remove('translate-x-[calc(100%+1.25rem)]', 'opacity-0');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.toast.classList.add('translate-x-[calc(100%+1.25rem)]', 'opacity-0');
+        }, 3200);
+      }
+
+      /* ================= FILTER ================= */
+      function applyFilters(list) {
+        var q = state.search.trim().toLowerCase();
+        return list.filter(function (s) {
+          /* tab status */
+          if (state.status !== 'all') {
+            if (state.status === 'Nonaktif') {
+              if (s.status !== 'Nonaktif' && s.status !== 'Pindah') return false;
+            } else if (s.status !== state.status) {
+              return false;
+            }
+          }
+          /* filter status eksak */
+          if (state.statusFilter !== 'all' && s.status !== state.statusFilter) return false;
+          /* filter kelas */
+          if (state.kelas !== 'all' && s.kelas !== state.kelas) return false;
+          /* filter jenis kelamin */
+          if (state.jk !== 'all' && s.jenisKelamin !== state.jk) return false;
+          /* filter tahun masuk */
+          if (state.tahun !== 'all' && String(s.tahunMasuk) !== state.tahun) return false;
+          /* pencarian: NISN, NIS, nama */
+          if (q) {
+            var hay = (s.nisn + ' ' + s.nis + ' ' + s.nama).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      /* ================= RENDER TABEL ================= */
+      function buildRow(s, i) {
+        var checked = !!state.checked[s.id];
+        var badge = STATUS_BADGE[s.status] || STATUS_BADGE['Aktif'];
+        var avatar = AVATAR_COLORS[i % AVATAR_COLORS.length];
+        var rowCls = 'hover:bg-slate-50/60 transition-colors';
+        if (s.status === 'Nonaktif' || s.status === 'Pindah') {
+          rowCls = 'hover:bg-amber-500/[0.04] transition-colors bg-amber-500/[0.02]';
+        }
+        if (checked) rowCls += ' bg-brand-500/[0.03]';
+
+        var sub = s.keterangan || s.program;
+        var idx = i + 1;
+
+        return '<tr class="' + rowCls + '">' +
+          '<td class="py-3 px-4 text-center">' +
+            '<input class="row-check rounded border-slate-300 text-brand-500 focus:ring-brand-500/40 h-4 w-4 cursor-pointer" type="checkbox" data-id="' + esc(s.id) + '" aria-label="Pilih ' + esc(s.nama) + '"' + (checked ? ' checked' : '') + ' />' +
+          '</td>' +
+          '<td class="py-3 px-3 font-mono text-[13px] font-semibold text-brand-600 tabular-nums">' + esc(s.nisn) + '</td>' +
+          '<td class="py-3 px-4">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<div class="w-7 h-7 rounded-full ' + avatar + ' flex items-center justify-center font-bold text-[11px] shrink-0">' + esc(initials(s.nama)) + '</div>' +
+              '<div class="min-w-0">' +
+                '<span class="font-semibold block leading-tight">' + esc(s.nama) + '</span>' +
+                '<span class="text-[10px] text-slate-400">NIS: ' + esc(s.nis || '-') + ' • ' + esc(sub) + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</td>' +
+          '<td class="py-3 px-3"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-semibold text-[11px]">' + esc(s.kelas || '-') + '</span></td>' +
+          '<td class="py-3 px-3 text-slate-600">' + esc(s.jenisKelamin || '-') + '</td>' +
+          '<td class="py-3 px-3 tabular-nums">' + esc(s.tahunMasuk || '-') + '</td>' +
+          '<td class="py-3 px-3">' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ' + badge.cls + '">' +
+              '<span class="w-1.5 h-1.5 rounded-full ' + badge.dot + '"></span> ' + esc(s.status) +
+            '</span>' +
+          '</td>' +
+          '<td class="py-3 px-4 text-center">' +
+            '<div class="inline-flex items-center gap-1">' +
+              '<button class="p-1 rounded-md text-slate-500 hover:text-brand-600 hover:bg-slate-100 transition-colors" title="Lihat Profil" type="button" data-view="' + esc(s.id) + '">' +
+                '<span class="material-symbols-outlined text-[18px]">visibility</span>' +
+              '</button>' +
+              '<a class="p-1 rounded-md text-slate-500 hover:text-brand-600 hover:bg-slate-100 transition-colors inline-flex items-center" title="Edit Data" href="form-siswa.html?edit=' + encodeURIComponent(s.id) + '">' +
+                '<span class="material-symbols-outlined text-[18px]">edit</span>' +
+              '</a>' +
+              '<button class="p-1 rounded-md text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Hapus Data" type="button" data-del="' + esc(s.id) + '" data-nama="' + esc(s.nama) + '" data-nisn="' + esc(s.nisn) + '">' +
+                '<span class="material-symbols-outlined text-[18px]">delete</span>' +
+              '</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }
+
+      function renderTable(rows) {
+        var total = rows.length;
+        var pages = Math.max(1, Math.ceil(total / state.pageSize));
+        if (state.page > pages) state.page = pages;
+        if (state.page < 1) state.page = 1;
+
+        var start = (state.page - 1) * state.pageSize;
+        var end = Math.min(start + state.pageSize, total);
+        var slice = rows.slice(start, end);
+
+        var html = '';
+        if (slice.length) {
+          slice.forEach(function (s, i) {
+            html += buildRow(s, i);
+          });
+        } else {
+          html = '<tr><td colspan="8" class="py-12">' +
+            '<div class="flex flex-col items-center gap-2 text-slate-400">' +
+              '<span class="material-symbols-outlined text-[30px] text-slate-300">search_off</span>' +
+              '<span class="text-xs font-medium">Tidak ada data siswa yang cocok dengan filter.</span>' +
+              '<button type="button" class="text-[11px] font-semibold text-brand-600 hover:underline" data-clear-filters>Reset filter</button>' +
+            '</div></td></tr>';
+        }
+        el.body.innerHTML = html;
+
+        /* info halaman */
+        var from = total ? start + 1 : 0;
+        el.pageInfo.innerHTML = 'Menampilkan <strong class="text-slate-900 font-semibold">' + fmt(from) + '–' + fmt(end) + '</strong> dari <strong class="text-slate-900 font-semibold">' + fmt(total) + '</strong> siswa';
+
+        renderPagination(total, pages);
+        syncCheckAll(slice);
+      }
+
+      function renderPagination(total, pages) {
+        var nums = [];
+        if (pages <= 7) {
+          for (var p = 1; p <= pages; p++) nums.push(p);
+        } else {
+          var lo = Math.max(2, state.page - 1);
+          var hi = Math.min(pages - 1, state.page + 1);
+          nums.push(1);
+          if (lo > 2) nums.push('...');
+          for (var q = lo; q <= hi; q++) nums.push(q);
+          if (hi < pages - 1) nums.push('...');
+          nums.push(pages);
+        }
+
+        var html = '';
+        nums.forEach(function (n) {
+          if (n === '...') {
+            html += '<span class="px-1 text-slate-400 font-semibold">...</span>';
+          } else {
+            var active = n === state.page;
+            html += '<button type="button" data-page="' + n + '" class="w-8 h-8 rounded-lg ' +
+              (active ? 'bg-brand-500 text-white shadow-xs' : 'bg-white/80 border border-slate-200 text-slate-800 hover:bg-slate-100 transition-colors') +
+              ' font-bold text-xs">' + n + '</button>';
+          }
+        });
+
+        el.pageNumbers.innerHTML =
+          '<button id="btn-prev" class="p-1.5 rounded-lg border border-slate-200 bg-white/70 text-slate-700 hover:bg-slate-100 transition-colors disabled:opacity-50" title="Halaman Sebelumnya" type="button"' + (state.page <= 1 ? ' disabled' : '') + '>' +
+            '<span class="material-symbols-outlined text-[18px]">chevron_left</span>' +
+          '</button>' +
+          html +
+          '<button id="btn-next" class="p-1.5 rounded-lg border border-slate-200 bg-white/70 text-slate-700 hover:bg-slate-100 transition-colors disabled:opacity-50" title="Halaman Selanjutnya" type="button"' + (state.page >= pages ? ' disabled' : '') + '>' +
+            '<span class="material-symbols-outlined text-[18px]">chevron_right</span>' +
+          '</button>';
+      }
+
+      /* ================= RENDER STATISTIK & TABS ================= */
+      function renderStats(list) {
+        var total = list.length;
+        var aktif = 0, baru = 0, nonaktif = 0, alumni = 0, maxTahun = 0;
+
+        list.forEach(function (s) {
+          if (s.status === 'Aktif') aktif++;
+          if (s.status === 'Nonaktif' || s.status === 'Pindah') nonaktif++;
+          if (s.status === 'Lulus') alumni++;
+          var t = parseInt(s.tahunMasuk, 10);
+          if (!isNaN(t) && t > maxTahun) maxTahun = t;
+        });
+        list.forEach(function (s) {
+          if (maxTahun && String(s.tahunMasuk) === String(maxTahun)) baru++;
+        });
+
+        document.getElementById('st-total').textContent = fmt(total);
+        document.getElementById('st-aktif').textContent = fmt(aktif);
+        document.getElementById('st-baru').textContent = fmt(baru);
+        document.getElementById('st-nonaktif').textContent = fmt(nonaktif);
+        document.getElementById('st-alumni').textContent = fmt(alumni);
+
+        document.getElementById('tab-semua').textContent = fmt(total);
+        document.getElementById('tab-aktif').textContent = fmt(aktif);
+        document.getElementById('tab-nonaktif').textContent = fmt(nonaktif);
+        document.getElementById('tab-lulus').textContent = fmt(alumni);
+      }
+
+      function renderTabs() {
+        var tabs = el.tabs.querySelectorAll('.tab-status');
+        tabs.forEach(function (btn) {
+          var active = btn.getAttribute('data-status') === state.status;
+          btn.className = 'tab-status px-3.5 py-1.5 rounded-lg text-xs whitespace-nowrap transition-colors ' + (active ? TAB_ACTIVE : TAB_IDLE);
+        });
+      }
+
+      /* populate dropdown kelas & tahun dari data */
+      function renderFilterOptions(list) {
+        var kelasSet = {}, tahunSet = {};
+        list.forEach(function (s) {
+          if (s.kelas) kelasSet[s.kelas] = true;
+          if (s.tahunMasuk) tahunSet[String(s.tahunMasuk)] = true;
+        });
+
+        var kelasOpts = '<option value="all">Semua Kelas</option>' +
+          Object.keys(kelasSet).sort().map(function (k) { return '<option value="' + esc(k) + '"' + (state.kelas === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
+        if (el.kelas.innerHTML !== kelasOpts) el.kelas.innerHTML = kelasOpts;
+
+        var tahunOpts = '<option value="all">Tahun Masuk</option>' +
+          Object.keys(tahunSet).sort().reverse().map(function (t) { return '<option value="' + esc(t) + '"' + (state.tahun === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
+        if (el.tahun.innerHTML !== tahunOpts) el.tahun.innerHTML = tahunOpts;
+      }
+
+      /* ================= BULK SELECTION ================= */
+      function syncCheckAll(visibleRows) {
+        var all = visibleRows.length > 0;
+        visibleRows.forEach(function (s) { if (!state.checked[s.id]) all = false; });
+        el.checkAll.checked = all;
+        el.checkAll.indeterminate = !all && visibleRows.some(function (s) { return !!state.checked[s.id]; });
+        renderBulkCount();
+      }
+
+      function renderBulkCount() {
+        var n = Object.keys(state.checked).filter(function (id) { return !!state.checked[id]; }).length;
+        el.bulkCount.textContent = n;
+      }
+
+      /* ================= MASTER RENDER ================= */
+      function render() {
+        var all = DB.all();
+        renderStats(all);
+        renderFilterOptions(all);
+        renderTabs();
+        renderTable(applyFilters(all));
+      }
+
+      /* ================= MODAL HAPUS ================= */
+      function openDeleteModal(id, nama, nisn) {
+        pendingDeleteId = id;
+        el.delNama.textContent = nama;
+        el.delNisn.textContent = nisn;
+        el.modal.classList.remove('hidden');
+        el.modal.classList.add('flex');
+        el.modalConfirm.focus();
+      }
+
+      function closeDeleteModal() {
+        el.modal.classList.add('hidden');
+        el.modal.classList.remove('flex');
+        pendingDeleteId = null;
+      }
+
+      el.modalCancel.addEventListener('click', closeDeleteModal);
+      el.modal.addEventListener('click', function (e) {
+        if (e.target === el.modal) closeDeleteModal();
+      });
+      el.modalConfirm.addEventListener('click', function () {
+        if (!pendingDeleteId) return;
+        var removed = DB.remove(pendingDeleteId);
+        closeDeleteModal();
+        render();
+        if (removed) showToast('Data dihapus', removed.nama + ' telah dihapus dari Data Siswa.');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !el.modal.classList.contains('hidden')) closeDeleteModal();
+      });
+
+      /* ================= EVENT WIRING ================= */
+      el.search.addEventListener('input', function () {
+        state.search = el.search.value;
+        state.page = 1;
+        render();
+      });
+
+      [el.kelas, el.jk, el.status, el.tahun].forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          state.kelas = el.kelas.value;
+          state.jk = el.jk.value;
+          state.statusFilter = el.status.value;
+          state.tahun = el.tahun.value;
+          state.page = 1;
+          render();
+        });
+      });
+
+      el.btnFilter.addEventListener('click', function () {
+        render();
+        showToast('Filter diterapkan', 'Data siswa difilter sesuai kriteria.');
+      });
+
+      el.btnReset.addEventListener('click', function () {
+        state.search = ''; el.search.value = '';
+        state.kelas = 'all'; state.jk = 'all'; state.statusFilter = 'all'; state.tahun = 'all';
+        state.status = 'all'; state.page = 1;
+        render();
+      });
+
+      el.tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('.tab-status');
+        if (!btn) return;
+        state.status = btn.getAttribute('data-status');
+        state.page = 1;
+        render();
+      });
+
+      el.pageSize.addEventListener('change', function () {
+        state.pageSize = parseInt(el.pageSize.value, 10) || 10;
+        state.page = 1;
+        render();
+      });
+
+      el.pageNumbers.addEventListener('click', function (e) {
+        var prev = e.target.closest('#btn-prev');
+        var next = e.target.closest('#btn-next');
+        var pageBtn = e.target.closest('[data-page]');
+        if (prev) { state.page--; render(); return; }
+        if (next) { state.page++; render(); return; }
+        if (pageBtn) { state.page = parseInt(pageBtn.getAttribute('data-page'), 10); render(); }
+      });
+
+      el.checkAll.addEventListener('change', function () {
+        var checked = el.checkAll.checked;
+        applyFilters(DB.all()).slice((state.page - 1) * state.pageSize, state.page * state.pageSize).forEach(function (s) {
+          if (checked) state.checked[s.id] = true; else delete state.checked[s.id];
+        });
+        render();
+      });
+
+      el.body.addEventListener('change', function (e) {
+        var cb = e.target.closest('.row-check');
+        if (!cb) return;
+        var id = cb.getAttribute('data-id');
+        if (cb.checked) state.checked[id] = true; else delete state.checked[id];
+        render();
+      });
+
+      el.body.addEventListener('click', function (e) {
+        var del = e.target.closest('[data-del]');
+        if (del) {
+          openDeleteModal(del.getAttribute('data-del'), del.getAttribute('data-nama'), del.getAttribute('data-nisn'));
+          return;
+        }
+        var clear = e.target.closest('[data-clear-filters]');
+        if (clear) { el.btnReset.click(); return; }
+        var view = e.target.closest('[data-view]');
+        if (view) {
+          showToast('Detail siswa', 'Fitur detail profil siswa (mock).');
+        }
+      });
+
+      /* ================= NOTIFIKASI DARI FORM ================= */
+      (function notifyFromQuery() {
+        var sp = new URLSearchParams(window.location.search);
+        var shown = false;
+        if (sp.get('saved')) { showToast('Data tersimpan', 'Siswa baru berhasil ditambahkan ke Data Siswa.'); shown = true; }
+        if (sp.get('updated')) { showToast('Data diperbarui', 'Data siswa berhasil diperbarui.'); shown = true; }
+        if (shown && window.history && history.replaceState) {
+          history.replaceState(null, '', 'data-siswa.html');
+        }
+      })();
+
+      /* ================= INIT ================= */
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="./assets/js/session-guard.js"></script>
+  <title>Form Tambah Siswa — SIAKAD SMAN 66 Jakarta</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts: Plus Jakarta Sans + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#00a3e0', /* Official SMAN 66 Emblem Cyan */
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+          },
+          boxShadow: {
+            'glass': '0 8px 32px 0 rgba(14, 42, 71, 0.06), 0 1px 2px 0 rgba(255, 255, 255, 0.8) inset',
+            'glass-hover': '0 16px 40px -8px rgba(0, 163, 224, 0.16), 0 1px 2px 0 rgba(255, 255, 255, 0.9) inset',
+            'glow-cyan': '0 0 20px -3px rgba(0, 163, 224, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1; user-select: none;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .glass-rail {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-right: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(0, 163, 224, 0.5); }
+
+    /* ---- Form control visuals ---- */
+    .fld {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgb(226 232 240);
+      font-size: 0.8125rem;
+      color: rgb(30 41 59);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .fld::placeholder { color: rgb(148 163 184); }
+    .fld:hover { background: #fff; }
+    .fld:focus {
+      outline: none;
+      background: #fff;
+      border-color: #00a3e0;
+      box-shadow: 0 0 0 3px rgba(0, 163, 224, 0.18);
+    }
+    select.fld { cursor: pointer; appearance: none; -webkit-appearance: none; }
+    .select-wrap { position: relative; }
+    .select-wrap .material-symbols-outlined {
+      position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%);
+      font-size: 18px; color: rgb(100 116 139); pointer-events: none;
+    }
+    .fld.invalid {
+      border-color: rgb(244 63 94);
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.14);
+      background: #fff;
+    }
+    .err-msg { display: none; }
+    .err-msg.show { display: flex; }
+    .fld.valid { border-color: rgb(16 185 129); }
+
+    /* Sticky action bar */
+    .action-bar {
+      position: sticky; bottom: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+    }
+  </style>
+</head>
+
+<body class="bg-[#f2f6fc] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden"
+      style="background: radial-gradient(circle at 10% 15%, rgba(0, 163, 224, 0.12) 0%, transparent 45%), radial-gradient(circle at 90% 70%, rgba(37, 99, 235, 0.08) 0%, transparent 50%), linear-gradient(145deg, #f4f8fd 0%, #eaf1fa 50%, #f1f6fd 100%) fixed;">
+
+  <!-- Ambient glowing orbs for frosted glass refraction -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-24 left-1/4 w-[600px] h-[600px] bg-brand-500/15 rounded-full blur-[110px]"></div>
+    <div class="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-blue-600/10 rounded-full blur-[120px]"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[650px] h-[650px] bg-sky-400/15 rounded-full blur-[125px]"></div>
+  </div>
+
+  <!-- 1. SLIM VERTICAL ICON RAIL NAVIGATION (76px) -->
+  <aside class="w-[76px] h-screen sticky top-0 flex-shrink-0 glass-rail flex flex-col items-center justify-between py-5 z-40 shadow-lg">
+    <!-- Top: School Logo -->
+    <div class="flex flex-col items-center gap-4">
+      <div class="group relative flex items-center justify-center p-1.5 rounded-2xl bg-white/80 shadow-sm border border-white hover:scale-105 transition-transform duration-200">
+        <img alt="Ikon akademik SIAKAD"
+             class="h-[46px] w-auto object-contain"
+             src="assets/img/academic-placeholder.svg"
+             onerror="this.onerror=null; this.src='https://placehold.co/46x46/00a3e0/ffffff?text=66';" />
+        <div class="absolute left-full ml-3 px-3 py-1.5 rounded-xl bg-slate-900/90 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 shadow-xl backdrop-blur-md z-50">
+          SMAN 66 Jakarta
+          <div class="text-[10px] text-brand-300 font-normal">Command Center</div>
+        </div>
+      </div>
+      <div class="w-8 h-[1px] bg-slate-200/70"></div>
+    </div>
+
+    <!-- Center: Slim Icon Navigation -->
+    <nav class="flex flex-col items-center gap-2 my-auto">
+      <!-- 1. Dashboard -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="dashboard.html">
+          <span class="material-symbols-outlined text-[23px]">dashboard</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Dashboard</div>
+      </div>
+      <!-- 2. Siswa (ACTIVE — form adalah sub-halaman Data Siswa) -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-white bg-gradient-to-tr from-brand-600 to-brand-400 shadow-glow-cyan transition-all duration-200 relative" href="data-siswa.html" aria-current="page">
+          <span class="material-symbols-outlined text-[23px]" style="font-variation-settings: 'FILL' 1;">groups</span>
+          <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-white ring-2 ring-brand-500"></span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Data Siswa</div>
+      </div>
+      <!-- 3. Guru -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-guru.html">
+          <span class="material-symbols-outlined text-[23px]">school</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Guru &amp; Tenaga Pendidik</div>
+      </div>
+      <!-- 4. Kelas -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-kelas.html">
+          <span class="material-symbols-outlined text-[23px]">meeting_room</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Kelas &amp; Rombel</div>
+      </div>
+      <!-- 5. Mata Pelajaran -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-mapel.html">
+          <span class="material-symbols-outlined text-[23px]">menu_book</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Mata Pelajaran</div>
+      </div>
+      <!-- 6. Jadwal -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[23px]">calendar_month</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Jadwal Pelajaran</div>
+      </div>
+      <!-- 7. Presensi -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[23px]">how_to_reg</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Presensi &amp; Absensi</div>
+      </div>
+      <!-- 8. Nilai -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[23px]">grade</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Nilai &amp; Asesmen</div>
+      </div>
+      <!-- 9. Laporan -->
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="laporan.html">
+          <span class="material-symbols-outlined text-[23px]">analytics</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Laporan Akademik</div>
+      </div>
+    </nav>
+
+    <!-- Bottom: Settings -->
+    <div class="flex flex-col items-center gap-2">
+      <div class="w-8 h-[1px] bg-slate-200/70"></div>
+      <div class="relative group">
+        <a class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[22px]">settings</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Pengaturan Sistem</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
+
+    <!-- 2. TOP COMMAND BAR -->
+    <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+      <!-- Left: Institutional Branding -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
+        <div class="hidden md:block">
+          <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
+            Academic Command Center
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="text-xs font-semibold text-brand-600">SMAN 66 Jakarta</span>
+          </h2>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">Sistem Integrasi Penjaminan Mutu &amp; KBM Kurikulum Merdeka</p>
+        </div>
+      </div>
+
+      <!-- Center: Global Search Pill -->
+      <div class="flex-1 max-w-md mx-2 min-w-0">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-slate-400 absolute left-3.5 text-[18px]">search</span>
+          <input class="w-full pl-9 pr-14 py-2 rounded-xl text-xs bg-white/70 hover:bg-white/90 focus:bg-white border border-slate-200/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 text-slate-800 placeholder-slate-400 transition-all"
+                 placeholder="Cari siswa, NISN, atau kelas..." type="text" aria-label="Pencarian global" />
+          <div class="absolute right-2.5 flex items-center">
+            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-slate-100 border border-slate-200 rounded">⌘K</kbd>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Status Badges, Notification, Profile -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/80 border border-slate-200/60 text-[11px]">
+          <span class="font-bold text-slate-800">2026/2027</span>
+          <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+          <span class="text-brand-600 font-semibold">Ganjil</span>
+          <span class="px-1.5 py-0.5 rounded bg-sky-50 text-brand-700 font-medium text-[10px]">Mg-12</span>
+        </div>
+        <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          Data Lokal Demo
+        </div>
+        <button class="relative p-2 rounded-xl bg-white/70 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-200/60 shadow-xs transition-all" aria-label="Notifikasi">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+        </button>
+        <div class="h-6 w-[1px] bg-slate-200/70 mx-1 hidden sm:block"></div>
+        <div class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl bg-white/70 hover:bg-white border border-slate-200/60 shadow-xs cursor-pointer transition-all">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold text-xs flex items-center justify-center shadow-xs">AA</div>
+          <div class="text-left hidden sm:block">
+            <p class="text-xs font-bold text-slate-900 leading-tight">Admin Akademik</p>
+            <p class="text-[10px] text-slate-400 font-medium">Koord. Kurikulum</p>
+          </div>
+          <span class="material-symbols-outlined text-slate-400 text-[16px] hidden sm:block">expand_more</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col min-w-0 space-y-4">
+
+      <!-- BREADCRUMB -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-slate-500 text-xs font-medium flex-wrap">
+        <a class="hover:text-brand-600 transition-colors flex items-center gap-1" href="dashboard.html">
+          <span class="material-symbols-outlined text-[16px]">home</span>
+          SIAKAD
+        </a>
+        <span class="material-symbols-outlined text-[14px] text-slate-300">chevron_right</span>
+        <a class="hover:text-brand-600 transition-colors" href="data-siswa.html">Data Master</a>
+        <span class="material-symbols-outlined text-[14px] text-slate-300">chevron_right</span>
+        <a class="hover:text-brand-600 transition-colors" href="data-siswa.html">Data Siswa</a>
+        <span class="material-symbols-outlined text-[14px] text-slate-300">chevron_right</span>
+        <span id="crumb-current" class="text-brand-600 font-bold">Form Tambah Siswa</span>
+      </nav>
+
+      <!-- PAGE HEADER -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-panel p-4 sm:p-5 rounded-2xl shadow-glass">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="form-title" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Form Tambah Siswa</h1>
+            <span id="form-badge" class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-[10px] font-semibold">Entri Baru</span>
+          </div>
+          <p id="form-desc" class="text-xs sm:text-sm text-slate-500 mt-0.5">Lengkapi data peserta didik baru SMAN 66 Jakarta. Field bertanda <span class="text-rose-600 font-semibold">*</span> wajib diisi.</p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Kembali -->
+          <a class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all duration-150 shadow-sm active:scale-[0.98]" href="data-siswa.html">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span class="hidden sm:inline">Kembali</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- FORM WORKSPACE -->
+      <form id="form-siswa" novalidate class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5 items-start">
+        <input type="hidden" id="siswa-id" name="siswa-id" value="" />
+
+        <!-- LEFT: FORM SECTIONS (spans 2 cols on xl) -->
+        <div class="xl:col-span-2 flex flex-col min-w-0 space-y-4 sm:space-y-5">
+
+          <!-- SECTION 1: IDENTITAS SISWA -->
+          <section class="glass-panel rounded-2xl shadow-glass overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200/80 bg-white/40 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">badge</span>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="text-brand-600">01</span> Identitas Siswa
+                </h2>
+                <p class="text-[11px] text-slate-500">Data kependudukan dan identitas peserta didik.</p>
+              </div>
+            </div>
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- NISN -->
+              <div class="min-w-0">
+                <label for="nisn" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">NISN <span class="text-rose-600">*</span></label>
+                <input id="nisn" name="nisn" type="text" inputmode="numeric" maxlength="10" class="fld font-mono tabular-nums" placeholder="10 digit NISN" autocomplete="off" required />
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">NISN wajib diisi.</span>
+                </p>
+                <p class="mt-1 text-[10px] text-slate-400">NISN nasional, 10 digit angka sesuai Dapodik.</p>
+              </div>
+              <!-- NIS -->
+              <div class="min-w-0">
+                <label for="nis" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">NIS <span class="text-rose-600">*</span></label>
+                <input id="nis" name="nis" type="text" inputmode="numeric" maxlength="12" class="fld font-mono tabular-nums" placeholder="Nomor induk sekolah" autocomplete="off" required />
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">NIS wajib diisi.</span>
+                </p>
+              </div>
+              <!-- Nama Lengkap -->
+              <div class="min-w-0 sm:col-span-2">
+                <label for="nama" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nama Lengkap <span class="text-rose-600">*</span></label>
+                <input id="nama" name="nama" type="text" class="fld" placeholder="Contoh: Siswa Demo 01" autocomplete="name" required />
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Nama lengkap wajib diisi.</span>
+                </p>
+              </div>
+              <!-- Jenis Kelamin -->
+              <div class="min-w-0">
+                <label for="jenis-kelamin" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Jenis Kelamin <span class="text-rose-600">*</span></label>
+                <div class="select-wrap">
+                  <select id="jenis-kelamin" name="jenis-kelamin" class="fld" required>
+                    <option value="">— Pilih —</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Jenis kelamin wajib dipilih.</span>
+                </p>
+              </div>
+              <!-- Agama -->
+              <div class="min-w-0">
+                <label for="agama" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Agama <span class="text-rose-600">*</span></label>
+                <div class="select-wrap">
+                  <select id="agama" name="agama" class="fld" required>
+                    <option value="">— Pilih —</option>
+                    <option>Islam</option>
+                    <option>Kristen</option>
+                    <option>Katolik</option>
+                    <option>Hindu</option>
+                    <option>Buddha</option>
+                    <option>Konghucu</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Agama wajib dipilih.</span>
+                </p>
+              </div>
+              <!-- Tempat Lahir -->
+              <div class="min-w-0">
+                <label for="tempat-lahir" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Tempat Lahir <span class="text-rose-600">*</span></label>
+                <input id="tempat-lahir" name="tempat-lahir" type="text" class="fld" placeholder="Contoh: Jakarta" autocomplete="off" required />
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Tempat lahir wajib diisi.</span>
+                </p>
+              </div>
+              <!-- Tanggal Lahir -->
+              <div class="min-w-0">
+                <label for="tanggal-lahir" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Tanggal Lahir <span class="text-rose-600">*</span></label>
+                <input id="tanggal-lahir" name="tanggal-lahir" type="date" class="fld" required />
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Tanggal lahir wajib diisi.</span>
+                </p>
+              </div>
+              <!-- Status Siswa -->
+              <div class="min-w-0 sm:col-span-2">
+                <label for="status-siswa" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Status Siswa <span class="text-rose-600">*</span></label>
+                <div class="select-wrap">
+                  <select id="status-siswa" name="status-siswa" class="fld" required>
+                    <option value="">— Pilih —</option>
+                    <option value="Aktif" selected>Aktif</option>
+                    <option value="Nonaktif">Nonaktif</option>
+                    <option value="Pindah">Pindah</option>
+                    <option value="Lulus">Lulus</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Status siswa wajib dipilih.</span>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: DATA AKADEMIK -->
+          <section class="glass-panel rounded-2xl shadow-glass overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200/80 bg-white/40 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">school</span>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="text-brand-600">02</span> Data Akademik
+                </h2>
+                <p class="text-[11px] text-slate-500">Penempatan belajar dan periode akademik.</p>
+              </div>
+            </div>
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Kelas -->
+              <div class="min-w-0">
+                <label for="kelas" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Kelas <span class="text-rose-600">*</span></label>
+                <div class="select-wrap">
+                  <select id="kelas" name="kelas" class="fld" required>
+                    <option value="">— Pilih Kelas —</option>
+                    <optgroup label="X (Fase E)">
+                      <option>X-1</option>
+                      <option>X-2</option>
+                      <option>X-3</option>
+                      <option>X-4</option>
+                    </optgroup>
+                    <optgroup label="XI (Fase F)">
+                      <option>XI MIPA 1</option>
+                      <option>XI MIPA 2</option>
+                      <option>XI MIPA 3</option>
+                      <option>XI IPS 1</option>
+                      <option>XI IPS 2</option>
+                    </optgroup>
+                    <optgroup label="XII (Fase F)">
+                      <option>XII MIPA 1</option>
+                      <option>XII MIPA 2</option>
+                      <option>XII MIPA 3</option>
+                      <option>XII IPS 1</option>
+                      <option>XII IPS 2</option>
+                    </optgroup>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Kelas wajib dipilih.</span>
+                </p>
+              </div>
+              <!-- Rombongan Belajar -->
+              <div class="min-w-0">
+                <label for="rombel" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Rombongan Belajar</label>
+                <div class="select-wrap">
+                  <select id="rombel" name="rombel" class="fld">
+                    <option value="">— Pilih Rombel —</option>
+                    <option>Rombel 1</option>
+                    <option>Rombel 2</option>
+                    <option>Rombel 3</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="mt-1 text-[10px] text-slate-400">Opsional — mengikuti kelas yang dipilih.</p>
+              </div>
+              <!-- Tahun Masuk -->
+              <div class="min-w-0">
+                <label for="tahun-masuk" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Tahun Masuk <span class="text-rose-600">*</span></label>
+                <div class="select-wrap">
+                  <select id="tahun-masuk" name="tahun-masuk" class="fld" required>
+                    <option value="">— Pilih —</option>
+                    <option>2026</option>
+                    <option>2025</option>
+                    <option>2024</option>
+                    <option>2023</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Tahun masuk wajib dipilih.</span>
+                </p>
+              </div>
+              <!-- Tahun Ajaran -->
+              <div class="min-w-0">
+                <label for="tahun-ajaran" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Tahun Ajaran <span class="text-rose-600">*</span></label>
+                <div class="select-wrap">
+                  <select id="tahun-ajaran" name="tahun-ajaran" class="fld" required>
+                    <option value="2026/2027" selected>2026/2027</option>
+                    <option>2025/2026</option>
+                    <option>2024/2025</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Tahun ajaran wajib dipilih.</span>
+                </p>
+              </div>
+              <!-- Semester -->
+              <div class="min-w-0 sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Semester <span class="text-rose-600">*</span></label>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-brand-500 bg-brand-500/10 text-brand-700 text-xs font-semibold cursor-pointer hover:bg-brand-500/15 transition-all">
+                    <input type="radio" name="semester" value="Ganjil" class="text-brand-500 focus:ring-brand-500/40" checked />
+                    Ganjil
+                  </label>
+                  <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white/70 text-slate-600 text-xs font-semibold cursor-pointer hover:bg-slate-50 transition-all">
+                    <input type="radio" name="semester" value="Genap" class="text-brand-500 focus:ring-brand-500/40" />
+                    Genap
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: KONTAK & ALAMAT -->
+          <section class="glass-panel rounded-2xl shadow-glass overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200/80 bg-white/40 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">contact_mail</span>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="text-brand-600">03</span> Kontak &amp; Alamat
+                </h2>
+                <p class="text-[11px] text-slate-500">Informasi kontak dan domisili peserta didik.</p>
+              </div>
+            </div>
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Nomor Telepon -->
+              <div class="min-w-0">
+                <label for="telepon" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nomor Telepon</label>
+                <input id="telepon" name="telepon" type="text" inputmode="tel" class="fld font-mono tabular-nums" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+                <p class="mt-1 text-[10px] text-slate-400">Nomor HP yang dapat dihubungi.</p>
+              </div>
+              <!-- Email -->
+              <div class="min-w-0">
+                <label for="email" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Email</label>
+                <input id="email" name="email" type="email" class="fld" placeholder="nama@contoh.com" autocomplete="email" />
+                <p class="err-msg items-center gap-1 mt-1.5 text-[11px] text-rose-600 font-medium">
+                  <span class="material-symbols-outlined text-[14px]">error</span>
+                  <span class="msg">Format email tidak valid.</span>
+                </p>
+              </div>
+              <!-- Alamat -->
+              <div class="min-w-0 sm:col-span-2">
+                <label for="alamat" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Alamat Lengkap</label>
+                <textarea id="alamat" name="alamat" rows="2" class="fld resize-none" placeholder="Jl. RT/RW, Kelurahan, Kode Pos"></textarea>
+              </div>
+              <!-- Provinsi -->
+              <div class="min-w-0">
+                <label for="provinsi" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Provinsi</label>
+                <div class="select-wrap">
+                  <select id="provinsi" name="provinsi" class="fld">
+                    <option value="">— Pilih —</option>
+                    <option>DKI Jakarta</option>
+                    <option>Jawa Barat</option>
+                    <option>Jawa Tengah</option>
+                    <option>Banten</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+              </div>
+              <!-- Kota/Kabupaten -->
+              <div class="min-w-0">
+                <label for="kota" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Kota / Kabupaten</label>
+                <div class="select-wrap">
+                  <select id="kota" name="kota" class="fld">
+                    <option value="">— Pilih —</option>
+                    <option>Jakarta Selatan</option>
+                    <option>Jakarta Timur</option>
+                    <option>Depok</option>
+                    <option>Tangerang Selatan</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+              </div>
+              <!-- Kecamatan -->
+              <div class="min-w-0">
+                <label for="kecamatan" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Kecamatan</label>
+                <div class="select-wrap">
+                  <select id="kecamatan" name="kecamatan" class="fld">
+                    <option value="">— Pilih —</option>
+                    <option>Cilandak</option>
+                    <option>Pasar Minggu</option>
+                    <option>Jagakarsa</option>
+                    <option>Kebayoran Lama</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: DATA ORANG TUA / WALI -->
+          <section class="glass-panel rounded-2xl shadow-glass overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200/80 bg-white/40 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">family_restroom</span>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <span class="text-brand-600">04</span> Data Orang Tua / Wali
+                </h2>
+                <p class="text-[11px] text-slate-500">Data wali siswa untuk keperluan administrasi.</p>
+              </div>
+            </div>
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Nama Ayah / Wali -->
+              <div class="min-w-0">
+                <label for="nama-ayah" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nama Ayah / Wali</label>
+                <input id="nama-ayah" name="nama-ayah" type="text" class="fld" placeholder="Nama lengkap ayah/wali" autocomplete="off" />
+              </div>
+              <!-- Nama Ibu -->
+              <div class="min-w-0">
+                <label for="nama-ibu" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nama Ibu</label>
+                <input id="nama-ibu" name="nama-ibu" type="text" class="fld" placeholder="Nama lengkap ibu" autocomplete="off" />
+              </div>
+              <!-- Nomor Telepon Orang Tua -->
+              <div class="min-w-0">
+                <label for="telepon-ortu" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Nomor Telepon Orang Tua</label>
+                <input id="telepon-ortu" name="telepon-ortu" type="text" inputmode="tel" class="fld font-mono tabular-nums" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+              </div>
+              <!-- Pekerjaan Orang Tua / Wali -->
+              <div class="min-w-0">
+                <label for="pekerjaan-ortu" class="block text-[11px] font-semibold text-slate-700 uppercase tracking-wide mb-1.5">Pekerjaan Orang Tua / Wali</label>
+                <div class="select-wrap">
+                  <select id="pekerjaan-ortu" name="pekerjaan-ortu" class="fld">
+                    <option value="">— Pilih —</option>
+                    <option>PNS</option>
+                    <option>Swasta</option>
+                    <option>Wiraswasta</option>
+                    <option>TNI / Polri</option>
+                    <option>Guru</option>
+                    <option>Petani</option>
+                    <option>Lainnya</option>
+                  </select>
+                  <span class="material-symbols-outlined">expand_more</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT: INFO SIDEBAR (1 col on xl, hidden below) -->
+        <aside class="hidden xl:flex flex-col gap-4 sticky top-4">
+          <!-- Panduan pengisian -->
+          <div class="glass-panel rounded-2xl shadow-glass p-5">
+            <div class="flex items-center gap-2.5 mb-3.5">
+              <div class="w-8 h-8 rounded-lg bg-brand-500/15 text-brand-600 flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]">info</span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900">Panduan Pengisian</h3>
+            </div>
+            <ul class="space-y-2.5 text-[11.5px] text-slate-600">
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[15px] text-brand-500 mt-0.5 shrink-0">check_circle</span>
+                <span>NISN diisi 10 digit angka sesuai data Dapodik.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[15px] text-brand-500 mt-0.5 shrink-0">check_circle</span>
+                <span>Nama lengkap ditulis tanpa gelar dan singkatan.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[15px] text-brand-500 mt-0.5 shrink-0">check_circle</span>
+                <span>Pastikan kelas dan tahun ajaran benar — menentukan penempatan rombel.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[15px] text-brand-500 mt-0.5 shrink-0">check_circle</span>
+                <span>Kontak orang tua wajib aktif untuk keperluan panggilan sekolah.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ringkasan kelengkapan -->
+          <div class="glass-panel rounded-2xl shadow-glass p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-900">Kelengkapan Data</h3>
+              <span id="completeness-pct" class="text-xs font-bold text-brand-600 tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden">
+              <div id="completeness-bar" class="h-full w-0 bg-gradient-to-r from-brand-400 to-brand-600 rounded-full transition-all duration-300"></div>
+            </div>
+            <p class="mt-3 text-[11px] text-slate-500 leading-relaxed">Indikator ini menunjukkan berapa banyak field utama yang telah terisi.</p>
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-500">Field wajib</span>
+                <span class="font-bold text-slate-800">9</span>
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-500">Total section</span>
+                <span class="font-bold text-slate-800">4</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </form>
+
+      <!-- STICKY ACTION BAR -->
+      <div class="action-bar rounded-2xl mt-2 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-glass">
+        <div class="flex items-center gap-2 text-[11.5px] text-slate-500">
+          <span class="material-symbols-outlined text-[16px] text-brand-500">save_clock</span>
+          <span id="save-hint">Belum ada perubahan yang disimpan. Data tersimpan secara client-side (mock).</span>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Batal -->
+          <a href="data-siswa.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all duration-150 shadow-sm active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[17px]">close</span>
+            Batal
+          </a>
+          <!-- Reset -->
+          <button type="reset" id="btn-reset" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-all duration-150 shadow-sm active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[17px]">restart_alt</span>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+          <!-- Simpan -->
+          <button type="submit" form="form-siswa" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white text-xs font-bold hover:brightness-105 transition-all duration-150 shadow-[0_4px_12px_rgba(0,163,224,0.35)] active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[17px]">save</span>
+            <span id="btn-submit-label">Simpan Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="mt-auto pt-3 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 border-t border-slate-200/60">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span class="text-slate-600 font-semibold">SMAN 66 Jakarta — Academic Command Center v4.0</span>
+          <span class="hidden sm:inline">•</span>
+          <span class="hidden sm:inline italic text-brand-600">Data disimpan di browser ini</span>
+        </div>
+        <div>Tidak terhubung ke Dapodik atau server sekolah</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION (mock feedback) -->
+  <div id="toast" class="fixed top-5 right-5 z-[60] translate-x-[calc(100%+1.25rem)] opacity-0 transition-all duration-300">
+    <div class="glass-panel rounded-2xl shadow-xl px-4 py-3.5 flex items-center gap-3 min-w-[280px] max-w-sm border border-emerald-200/60">
+      <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+      </div>
+      <div class="min-w-0">
+        <p id="toast-title" class="text-sm font-bold text-slate-900">Data tersimpan</p>
+        <p id="toast-msg" class="text-[11px] text-slate-500 truncate">Data siswa berhasil ditambahkan (mock client-side).</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/siswa-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var form = document.getElementById('form-siswa');
+      var toast = document.getElementById('toast');
+
+      /* ---------- Layer data siswa (LocalStorage) ---------- */
+      var SiswaDB = window.SiswaDB || null;
+      var editId = (new URLSearchParams(window.location.search)).get('edit');
+      var isEdit = false;
+
+      function setText(id, text) {
+        var n = document.getElementById(id);
+        if (n) n.textContent = text;
+      }
+
+      function val(id) {
+        var e = document.getElementById(id);
+        return e ? e.value.trim() : '';
+      }
+
+      /* Pemetaan id form -> field record siswa */
+      var FIELD_MAP = {
+        nisn: 'nisn', nis: 'nis', nama: 'nama',
+        'jenis-kelamin': 'jenisKelamin', agama: 'agama',
+        'tempat-lahir': 'tempatLahir', 'tanggal-lahir': 'tanggalLahir',
+        'status-siswa': 'status', kelas: 'kelas', rombel: 'rombel',
+        'tahun-masuk': 'tahunMasuk', 'tahun-ajaran': 'tahunAjaran',
+        telepon: 'telepon', email: 'email', alamat: 'alamat',
+        provinsi: 'provinsi', kota: 'kota', kecamatan: 'kecamatan',
+        'nama-ayah': 'namaAyah', 'nama-ibu': 'namaIbu',
+        'telepon-ortu': 'teleponOrtu', 'pekerjaan-ortu': 'pekerjaanOrtu'
+      };
+
+      /* Kumpulkan seluruh isian form menjadi object record */
+      function collectPayload() {
+        var sem = 'Ganjil';
+        var radios = document.getElementsByName('semester');
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].checked) { sem = radios[i].value; break; }
+        }
+        var payload = {};
+        Object.keys(FIELD_MAP).forEach(function (fid) {
+          payload[FIELD_MAP[fid]] = val(fid);
+        });
+        payload.status = payload.status || 'Aktif';
+        payload.semester = sem;
+        return payload;
+      }
+
+      /* Isi form dari record siswa (mode edit) */
+      function fillForm(rec) {
+        Object.keys(FIELD_MAP).forEach(function (fid) {
+          var input = document.getElementById(fid);
+          var key = FIELD_MAP[fid];
+          if (input && rec[key] !== undefined && rec[key] !== null) {
+            input.value = rec[key];
+          }
+        });
+        var radios = document.querySelectorAll('input[name="semester"]');
+        var sem = rec.semester || 'Ganjil';
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].checked = (radios[i].value === sem);
+          var label = radios[i].closest('label');
+          if (label) {
+            label.className = radios[i].checked
+              ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-brand-500 bg-brand-500/10 text-brand-700 text-xs font-semibold cursor-pointer hover:bg-brand-500/15 transition-all'
+              : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white/70 text-slate-600 text-xs font-semibold cursor-pointer hover:bg-slate-50 transition-all';
+          }
+        }
+      }
+
+      /* ---------- Deteksi mode edit (?edit=<id>) ---------- */
+      if (editId && SiswaDB) {
+        var record = SiswaDB.getById(editId);
+        if (record) {
+          isEdit = true;
+          document.getElementById('siswa-id').value = record.id;
+          document.title = 'Form Edit Siswa — SIAKAD SMAN 66 Jakarta';
+          setText('form-title', 'Form Edit Siswa');
+          setText('form-badge', 'Edit Data');
+          setText('crumb-current', 'Form Edit Siswa');
+          setText('form-desc', 'Perbarui data peserta didik SMAN 66 Jakarta. Field bertanda * wajib diisi.');
+          setText('btn-submit-label', 'Perbarui Data');
+          setText('save-hint', 'Memperbarui data siswa: ' + record.nama + ' (NISN ' + record.nisn + ').');
+          fillForm(record);
+        } else {
+          showToast('Data tidak ditemukan', 'Siswa tersebut tidak tersedia, beralih ke mode tambah.');
+        }
+      }
+
+      /* ---------- Helpers ---------- */
+      function setError(input, message) {
+        input.classList.remove('valid');
+        input.classList.add('invalid');
+        var wrapper = input.closest('div');
+        if (!wrapper) return;
+        var err = wrapper.querySelector('.err-msg');
+        if (err) {
+          if (message) {
+            var msgEl = err.querySelector('.msg');
+            if (msgEl) msgEl.textContent = message;
+          }
+          err.classList.add('show');
+        }
+      }
+
+      function setValid(input) {
+        input.classList.remove('invalid');
+        if (input.value.trim() !== '') input.classList.add('valid');
+        else input.classList.remove('valid');
+        var wrapper = input.closest('div');
+        if (wrapper) {
+          var err = wrapper.querySelector('.err-msg');
+          if (err) err.classList.remove('show');
+        }
+      }
+
+      function showToast(title, msg) {
+        var t = document.getElementById('toast-title');
+        var m = document.getElementById('toast-msg');
+        if (t) t.textContent = title;
+        if (m) m.textContent = msg;
+        toast.classList.remove('translate-x-[calc(100%+1.25rem)]', 'opacity-0');
+        setTimeout(function () {
+          toast.classList.add('translate-x-[calc(100%+1.25rem)]', 'opacity-0');
+        }, 3600);
+      }
+
+      /* ---------- Field validators ---------- */
+      var validators = {
+        nisn: function (v) {
+          if (v.trim() === '') return 'NISN wajib diisi.';
+          if (!/^\d+$/.test(v)) return 'NISN hanya boleh berisi angka.';
+          if (v.length !== 10) return 'NISN harus terdiri dari 10 digit.';
+          return null;
+        },
+        nis: function (v) {
+          if (v.trim() === '') return 'NIS wajib diisi.';
+          if (!/^\d+$/.test(v)) return 'NIS hanya boleh berisi angka.';
+          return null;
+        },
+        nama: function (v) {
+          if (v.trim() === '') return 'Nama lengkap wajib diisi.';
+          if (v.trim().length < 3) return 'Nama minimal 3 karakter.';
+          return null;
+        },
+        'jenis-kelamin': function (v) {
+          return v === '' ? 'Jenis kelamin wajib dipilih.' : null;
+        },
+        agama: function (v) {
+          return v === '' ? 'Agama wajib dipilih.' : null;
+        },
+        'tempat-lahir': function (v) {
+          return v.trim() === '' ? 'Tempat lahir wajib diisi.' : null;
+        },
+        'tanggal-lahir': function (v) {
+          return v === '' ? 'Tanggal lahir wajib diisi.' : null;
+        },
+        'status-siswa': function (v) {
+          return v === '' ? 'Status siswa wajib dipilih.' : null;
+        },
+        kelas: function (v) {
+          return v === '' ? 'Kelas wajib dipilih.' : null;
+        },
+        'tahun-masuk': function (v) {
+          return v === '' ? 'Tahun masuk wajib dipilih.' : null;
+        },
+        'tahun-ajaran': function (v) {
+          return v === '' ? 'Tahun ajaran wajib dipilih.' : null;
+        },
+        email: function (v) {
+          if (v.trim() === '') return null; // opsional
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Format email tidak valid.';
+          return null;
+        }
+      };
+
+      /* ---------- Live validation ---------- */
+      Object.keys(validators).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('blur', function () {
+          var err = validators[id](el.value);
+          if (err) setError(el, err); else setValid(el);
+          updateCompleteness();
+        });
+        el.addEventListener('input', function () {
+          if (el.classList.contains('invalid')) {
+            var err = validators[id](el.value);
+            if (!err) setValid(el); else setError(el, err);
+          }
+          updateCompleteness();
+        });
+        el.addEventListener('change', function () {
+          var err = validators[id](el.value);
+          if (err) setError(el, err); else setValid(el);
+          updateCompleteness();
+        });
+      });
+
+      /* ---------- NISN / NIS / phone numeric-only filter ---------- */
+      ['nisn', 'nis', 'telepon', 'telepon-ortu'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function () {
+          var pos = el.selectionStart;
+          el.value = el.value.replace(/\D/g, '');
+          try { el.setSelectionRange(pos, pos); } catch (e) {}
+        });
+      });
+
+      /* ---------- Kelengkapan indicator ---------- */
+      var tracked = ['nisn', 'nis', 'nama', 'jenis-kelamin', 'agama', 'tempat-lahir', 'tanggal-lahir', 'status-siswa', 'kelas', 'tahun-masuk', 'tahun-ajaran', 'email', 'telepon', 'alamat'];
+      var barEl = document.getElementById('completeness-bar');
+      var pctEl = document.getElementById('completeness-pct');
+
+      function updateCompleteness() {
+        if (!barEl || !pctEl) return;
+        var filled = 0;
+        tracked.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.value.trim() !== '') filled++;
+        });
+        var pct = Math.round((filled / tracked.length) * 100);
+        barEl.style.width = pct + '%';
+        pctEl.textContent = pct + '%';
+      }
+
+      /* ---------- Submit handler ---------- */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var firstInvalid = null;
+
+        Object.keys(validators).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var err = validators[id](el.value);
+          if (err) {
+            setError(el, err);
+            if (!firstInvalid) firstInvalid = el;
+          } else {
+            setValid(el);
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Periksa kembali isian', 'Beberapa field wajib belum valid.');
+          var toastInner = toast.querySelector('.glass-panel');
+          if (toastInner) {
+            toastInner.classList.remove('border-emerald-200/60');
+            toastInner.classList.add('border-rose-200/60');
+          }
+          return;
+        }
+
+        /* ---------- Persistensi client-side (LocalStorage) ---------- */
+        if (!SiswaDB) {
+          showToast('Penyimpanan tidak tersedia', 'Modul data siswa tidak dapat dimuat.');
+          return;
+        }
+
+        var payload = collectPayload();
+
+        /* Cek duplikasi NISN / NIS terhadap siswa lain */
+        var nisnEl = document.getElementById('nisn');
+        var nisEl = document.getElementById('nis');
+        if (SiswaDB.isDuplicate('nisn', payload.nisn, editId)) {
+          setError(nisnEl, 'NISN sudah digunakan oleh siswa lain.');
+          nisnEl.focus();
+          nisnEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Periksa kembali isian', 'NISN sudah digunakan oleh siswa lain.');
+          return;
+        }
+        if (SiswaDB.isDuplicate('nis', payload.nis, editId)) {
+          setError(nisEl, 'NIS sudah digunakan oleh siswa lain.');
+          nisEl.focus();
+          nisEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Periksa kembali isian', 'NIS sudah digunakan oleh siswa lain.');
+          return;
+        }
+
+        var nama = payload.nama || 'Siswa';
+
+        if (isEdit && editId) {
+          SiswaDB.update(editId, payload);
+          showToast('Data diperbarui', nama + ' berhasil diperbarui di Data Siswa.');
+        } else {
+          SiswaDB.insert(payload);
+          showToast('Data tersimpan', nama + ' berhasil ditambahkan ke Data Siswa.');
+        }
+
+        var toastInner2 = toast.querySelector('.glass-panel');
+        if (toastInner2) {
+          toastInner2.classList.remove('border-rose-200/60');
+          toastInner2.classList.add('border-emerald-200/60');
+        }
+
+        /* Arahkan kembali ke halaman Data Siswa setelah notifikasi tampil */
+        setTimeout(function () {
+          window.location.href = isEdit ? 'data-siswa.html?updated=1' : 'data-siswa.html?saved=1';
+        }, 800);
+      });
+
+      /* ---------- Reset handler ---------- */
+      var btnReset = document.getElementById('btn-reset');
+      if (btnReset) {
+        btnReset.addEventListener('click', function () {
+          setTimeout(function () {
+            form.querySelectorAll('.invalid, .valid').forEach(function (el) {
+              el.classList.remove('invalid', 'valid');
+            });
+            form.querySelectorAll('.err-msg').forEach(function (el) {
+              el.classList.remove('show');
+            });
+            /* Mode edit: kembalikan isian ke data yang tersimpan */
+            if (isEdit && SiswaDB && editId) {
+              var r = SiswaDB.getById(editId);
+              if (r) fillForm(r);
+            }
+            updateCompleteness();
+          }, 0);
+        });
+      }
+
+      updateCompleteness();
+    })();
+  </script>
+</body>
+</html>

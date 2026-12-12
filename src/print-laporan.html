@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="./assets/js/session-guard.js"></script>
+  <title>Print Preview Laporan Akademik — SIAKAD SMAN 66 Jakarta</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts: Plus Jakarta Sans + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+              400: '#38bdf8', 500: '#00a3e0', 600: '#0284c7', 700: '#0369a1',
+              800: '#075985', 900: '#0c4a6e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1; user-select: none;
+    }
+
+    /* ====== APP CHROME (on-screen only, hidden when printing) ====== */
+    .glass-rail {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-right: 1px solid rgba(255, 255, 255, 0.65);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+    /* ====== PRINT DOCUMENT (formal, high contrast) ====== */
+    .doc-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 34px -10px rgba(15, 42, 71, 0.22);
+    }
+    .doc-table { border-collapse: collapse; width: 100%; }
+    .doc-table th, .doc-table td { border: 1px solid #334155; padding: 6px 8px; }
+    .doc-table thead th {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 9.5pt;
+      letter-spacing: .02em;
+      text-align: left;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .doc-table tbody td { font-size: 9.5pt; color: #111827; }
+    .doc-table tbody tr:nth-child(even) td { background: #f1f5f9; }
+    .doc-meta th, .doc-meta td { border: 1px solid #94a3b8; padding: 4px 8px; font-size: 9.5pt; }
+    .doc-meta th { background: #e2e8f0; font-weight: 700; color: #0f172a; width: 34%; }
+
+    /* ====== @media PRINT ====== */
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      /* Sembunyikan sidebar, command bar, tombol UI, dan ornamen app */
+      .no-print { display: none !important; }
+      .doc-wrap { padding: 0 !important; margin: 0 !important; }
+      .doc-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: none !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .doc-table thead th { background: #0f172a !important; }
+      .sig-grid { break-inside: avoid; }
+      .doc-table { font-size: 9pt; min-width: 0 !important; }
+      .doc-table td, .doc-table th { padding: 4px 6px; }
+    }
+  </style>
+</head>
+
+<body class="bg-[#eef2f8] text-slate-800 font-sans antialiased min-h-screen flex selection:bg-brand-500 selection:text-white relative overflow-x-hidden">
+
+  <!-- Ambient orbs (on-screen only) -->
+  <div class="no-print fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-24 left-1/4 w-[600px] h-[600px] bg-brand-500/12 rounded-full blur-[110px]"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[650px] h-[650px] bg-sky-400/12 rounded-full blur-[125px]"></div>
+  </div>
+
+  <!-- 1. SLIM VERTICAL ICON RAIL NAVIGATION (no-print) -->
+  <aside class="no-print w-[76px] h-screen sticky top-0 flex-shrink-0 glass-rail flex flex-col items-center justify-between py-5 z-40 shadow-lg">
+    <!-- Top: School Logo -->
+    <div class="flex flex-col items-center gap-4">
+      <div class="group relative flex items-center justify-center p-1.5 rounded-2xl bg-white/80 shadow-sm border border-white hover:scale-105 transition-transform duration-200">
+        <img alt="Ikon akademik SIAKAD"
+             class="h-[46px] w-auto object-contain"
+             src="assets/img/academic-placeholder.svg"
+             onerror="this.onerror=null; this.src='https://placehold.co/46x46/00a3e0/ffffff?text=66';" />
+        <div class="absolute left-full ml-3 px-3 py-1.5 rounded-xl bg-slate-900/90 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 shadow-xl backdrop-blur-md z-50">
+          SMAN 66 Jakarta
+          <div class="text-[10px] text-brand-300 font-normal">Command Center</div>
+        </div>
+      </div>
+      <div class="w-8 h-[1px] bg-slate-200/70"></div>
+    </div>
+
+    <!-- Center: Slim Icon Navigation -->
+    <nav class="flex flex-col items-center gap-2 my-auto">
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="dashboard.html">
+          <span class="material-symbols-outlined text-[23px]">dashboard</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Dashboard</div>
+      </div>
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="data-siswa.html">
+          <span class="material-symbols-outlined text-[23px]">groups</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Data Siswa</div>
+      </div>
+      <div class="relative group">
+        <a class="w-12 h-12 rounded-2xl flex items-center justify-center text-slate-500 hover:text-brand-600 hover:bg-white/80 transition-all duration-200" href="laporan.html">
+          <span class="material-symbols-outlined text-[23px]">analytics</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Laporan Akademik</div>
+      </div>
+    </nav>
+
+    <!-- Bottom: Settings -->
+    <div class="flex flex-col items-center gap-2">
+      <div class="w-8 h-[1px] bg-slate-200/70"></div>
+      <div class="relative group">
+        <a class="w-11 h-11 rounded-2xl flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-white/80 transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-[22px]">settings</span>
+        </a>
+        <div class="absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-150 shadow-lg z-50">Pengaturan Sistem</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="flex-1 flex flex-col min-w-0 z-10 px-4 sm:px-8 py-5">
+
+    <!-- 2. TOP COMMAND BAR (no-print) -->
+    <header class="no-print glass-panel rounded-2xl px-4 sm:px-6 py-3.5 mb-6 flex items-center justify-between gap-4 shadow-glass transition-all">
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-extrabold text-xs tracking-wider shadow-sm shadow-brand-500/30">SIAKAD</div>
+        <div class="hidden md:block">
+          <h2 class="text-sm font-bold text-slate-900 tracking-tight leading-none flex items-center gap-2">
+            Print Preview
+            <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span class="text-xs font-semibold text-brand-600">Laporan Akademik</span>
+          </h2>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">Pratinjau dokumen cetak — layout formal, tanpa Glassmorphism.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="laporan.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all duration-150 shadow-sm active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span class="hidden sm:inline">Kembali</span>
+        </a>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 text-white text-xs font-semibold hover:brightness-105 transition-all duration-150 shadow-[0_4px_12px_rgba(0,163,224,0.35)] active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[18px]">print</span>
+          Print Dokumen
+        </button>
+      </div>
+    </header>
+
+    <!-- ON-SCREEN INFO STRIP (no-print) -->
+    <div class="no-print mb-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-500/10 border border-brand-500/30 text-[11.5px] text-brand-700 font-medium self-start">
+      <span class="material-symbols-outlined text-[16px]">info</span>
+      <span>Klik <strong>Print Dokumen</strong> atau tekan <kbd class="px-1.5 py-0.5 bg-white border border-brand-200 rounded font-bold">Ctrl</kbd> + <kbd class="px-1.5 py-0.5 bg-white border border-brand-200 rounded font-bold">P</kbd> untuk mencetak. Sidebar, command bar, dan tombol UI otomatis disembunyikan.</span>
+    </div>
+
+    <!-- ======================================================== -->
+    <!--               PRINT DOCUMENT SHEET (A4)                  -->
+    <!-- ======================================================== -->
+    <div class="doc-wrap flex justify-center">
+      <div class="doc-sheet w-full max-w-4xl rounded-xl px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+
+        <!-- KOP SURAT -->
+        <header class="flex items-center gap-5 pb-5 border-b-[3px] border-double border-slate-900">
+          <!-- Logo -->
+          <div class="shrink-0">
+            <img alt="Ikon akademik SIAKAD"
+                 class="h-[78px] w-[78px] object-contain"
+                 src="assets/img/academic-placeholder.svg"
+                 onerror="this.onerror=null; this.src='https://placehold.co/78x78/00a3e0/ffffff?text=66';" />
+          </div>
+          <!-- Identitas Sekolah -->
+          <div class="flex-1 min-w-0 text-center">
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-[0.12em] text-slate-900 uppercase leading-tight">Contoh Laporan Akademik</h1>
+            <h2 class="text-xl sm:text-3xl font-extrabold tracking-[0.06em] text-slate-900 uppercase leading-tight mt-0.5">SIAKAD Admin — SMAN 66 Jakarta</h2>
+            <p class="text-[10.5pt] text-slate-700 mt-1 leading-snug">
+              Data simulasi untuk tugas akademik<br />
+              Kontak: admin@example.invalid
+            </p>
+          </div>
+          <!-- Spacer agar kop simetris -->
+          <div class="shrink-0 w-[78px] hidden sm:block" aria-hidden="true"></div>
+        </header>
+
+        <!-- JUDUL LAPORAN -->
+        <div class="text-center my-6">
+          <h3 class="text-base sm:text-xl font-extrabold uppercase tracking-[0.14em] text-slate-900 underline underline-offset-4 decoration-2">
+            Laporan Akademik Siswa
+          </h3>
+          <p class="text-[10.5pt] text-slate-700 mt-1.5 font-semibold">Rekap Nilai, Kehadiran, dan Ketuntasan Belajar</p>
+        </div>
+
+        <!-- META LAPORAN -->
+        <table class="doc-meta mb-5">
+          <tbody>
+            <tr>
+              <th scope="row">Tahun Ajaran</th>
+              <td id="meta-tahun">2026/2027</td>
+              <th scope="row">Semester</th>
+              <td id="meta-semester">Ganjil</td>
+            </tr>
+            <tr>
+              <th scope="row">Kelas</th>
+              <td id="meta-kelas">Semua Kelas (X – XII)</td>
+              <th scope="row">Mata Pelajaran</th>
+              <td id="meta-mapel">Semua Mata Pelajaran</td>
+            </tr>
+            <tr>
+              <th scope="row">Jumlah Siswa</th>
+              <td id="meta-jumlah">12 siswa</td>
+              <th scope="row">Tanggal Cetak</th>
+              <td id="meta-tanggal">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- TABEL LAPORAN -->
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="doc-table min-w-[760px]">
+            <caption class="sr-only">Tabel rekap akademik siswa SMAN 66 Jakarta</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="text-center">No</th>
+                <th scope="col">NISN</th>
+                <th scope="col">Nama Siswa</th>
+                <th scope="col">Kelas</th>
+                <th scope="col" class="text-center" id="th-nilai">Rata-rata Nilai</th>
+                <th scope="col" class="text-center">Kehadiran</th>
+                <th scope="col" class="text-center">Ketuntasan</th>
+                <th scope="col" class="text-center">Predikat</th>
+                <th scope="col" class="text-center">Status Akademik</th>
+              </tr>
+            </thead>
+            <tbody id="doc-body">
+              <!-- diisi via JS (mock data, client-side) -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- CATATAN / STATUS AKADEMIK -->
+        <div class="mt-5 text-[10pt] text-slate-800 leading-relaxed">
+          <p><strong>Keterangan:</strong> Kriteria ketuntasan belajar mengacu pada KKM 75 (Kriteria Ketuntasan Minimal). Siswa dengan rata-rata nilai di bawah KKM berstatus <strong>Remedial</strong> dan wajib mengikuti program perbaikan nilai. Siswa dengan kehadiran di bawah 80% direkomendasikan untuk pemanggilan orang tua/wali.</p>
+        </div>
+
+        <!-- RINGKASAN STATUS -->
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          <div class="border border-slate-400 rounded-md px-3 py-2 text-center">
+            <p class="text-[9pt] uppercase tracking-wide text-slate-600 font-semibold">Siswa Tuntas</p>
+            <p id="sum-tuntas" class="text-lg font-extrabold text-slate-900 tabular-nums">0</p>
+          </div>
+          <div class="border border-slate-400 rounded-md px-3 py-2 text-center">
+            <p class="text-[9pt] uppercase tracking-wide text-slate-600 font-semibold">Siswa Remedial</p>
+            <p id="sum-remedial" class="text-lg font-extrabold text-slate-900 tabular-nums">0</p>
+          </div>
+          <div class="border border-slate-400 rounded-md px-3 py-2 text-center">
+            <p class="text-[9pt] uppercase tracking-wide text-slate-600 font-semibold">Rata-rata Kelas</p>
+            <p id="sum-rata" class="text-lg font-extrabold text-slate-900 tabular-nums">0,0</p>
+          </div>
+        </div>
+
+        <!-- AREA TANDA TANGAN -->
+        <div class="sig-grid mt-10">
+          <p class="text-[10pt] text-slate-800 text-right mb-4">Jakarta, <span id="ttg-tanggal">—</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
+            <!-- Kepala Sekolah -->
+            <div class="text-center">
+              <p class="text-[10pt] font-semibold text-slate-800">Mengetahui,</p>
+              <p class="text-[10pt] font-semibold text-slate-800">Kepala Sekolah (Contoh)</p>
+              <div class="h-20 sm:h-24 flex items-end justify-center">
+                <div class="w-44 border-b border-dashed border-slate-400"></div>
+              </div>
+              <p class="text-[10pt] font-bold text-slate-900 mt-1">Nama Kepala Sekolah</p>
+              <p class="text-[9.5pt] text-slate-700">NIP tidak dicantumkan</p>
+            </div>
+            <!-- Wali Kelas -->
+            <div class="text-center">
+              <p class="text-[10pt] font-semibold text-slate-800">Wali Kelas,</p>
+              <p class="text-[10pt] font-semibold text-slate-800">Koordinator Akademik</p>
+              <div class="h-20 sm:h-24 flex items-end justify-center">
+                <div class="w-44 border-b border-dashed border-slate-400"></div>
+              </div>
+              <p class="text-[10pt] font-bold text-slate-900 mt-1">Nama Wali Kelas</p>
+              <p class="text-[9.5pt] text-slate-700">NIP tidak dicantumkan</p>
+            </div>
+            <!-- Orang Tua / Wali -->
+            <div class="text-center">
+              <p class="text-[10pt] font-semibold text-slate-800">Menyetujui,</p>
+              <p class="text-[10pt] font-semibold text-slate-800">Orang Tua / Wali Siswa</p>
+              <div class="h-20 sm:h-24 flex items-end justify-center">
+                <div class="w-44 border-b border-dashed border-slate-400"></div>
+              </div>
+              <p class="text-[10pt] font-bold text-slate-900 mt-1">________________________</p>
+              <p class="text-[9.5pt] text-slate-700">(Nama &amp; Tanda Tangan)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER DOKUMEN -->
+        <footer class="mt-10 pt-4 border-t border-slate-300 flex flex-col sm:flex-row items-center justify-between gap-2 text-[9pt] text-slate-600">
+          <span>Dokumen simulasi untuk tugas; bukan dokumen resmi.</span>
+          <span>Halaman 1 dari 1 • <span id="doc-kode">REF: LAP-AKD-2026/2027-GNJ-001</span></span>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- APP FOOTER (no-print) -->
+    <footer class="no-print mt-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 border-t border-slate-200/60">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        <span class="text-slate-600 font-semibold">SMAN 66 Jakarta — Academic Command Center v4.0</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="hidden sm:inline italic text-brand-600">Laporan simulasi</span>
+      </div>
+      <div>Print Preview — Layout Dokumen Cetak Formal</div>
+    </footer>
+  </div>
+
+  <!-- Layer data: LocalStorage + generator akademik deterministik -->
+  <script src="./assets/js/siswa-data.js"></script>
+  <script src="./assets/js/akademik-data.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= DATA SOURCE & PARAM ================= */
+      var DB = window.SiswaDB;
+      var AK = window.AkademikData;
+      if (!DB || !AK) {
+        console.error('SIAKAD: modul data (siswa-data.js / akademik-data.js) gagal dimuat.');
+        return;
+      }
+
+      /* Baca filter dari query string (diarahkan dari laporan.html) */
+      var qs = new URLSearchParams(window.location.search);
+      var f = {
+        tahun: qs.get('tahun') || '2026/2027',
+        semester: qs.get('semester') || 'Ganjil',
+        kelas: qs.get('kelas') || 'all',
+        mapel: qs.get('mapel') || 'all'
+      };
+
+      /* Ambil seluruh siswa dari LocalStorage + enrich data akademik deterministik */
+      function loadRows() {
+        return AK.enrich(DB.all());
+      }
+
+      /* Filter berdasarkan kelas dari param */
+      var ROWS = loadRows().filter(function (s) {
+        return (f.tahun === 'all' || s.tahunAjaran === f.tahun) &&
+          (f.semester === 'all' || s.semester === f.semester) &&
+          (f.kelas === 'all' || s.kelas === f.kelas);
+      });
+
+      function avg(arr) {
+        var t = 0;
+        for (var i = 0; i < arr.length; i++) t += arr[i];
+        return arr.length ? t / arr.length : 0;
+      }
+      function fmtID(n) { return n.toFixed(1).replace('.', ','); }
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+      function predikat(n) {
+        if (n >= 90) return 'A';
+        if (n >= 80) return 'B';
+        if (n >= 75) return 'C';
+        if (n >= 65) return 'D';
+        return 'E';
+      }
+
+      /* ================= TANGGAL CETAK (format Indonesia) ================= */
+      var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      var now = new Date();
+      var tgl = now.getDate() + ' ' + BULAN[now.getMonth()] + ' ' + now.getFullYear();
+      document.getElementById('meta-tanggal').textContent = tgl;
+      document.getElementById('ttg-tanggal').textContent = tgl;
+
+      /* ================= RENDER TABEL ================= */
+      var body = document.getElementById('doc-body');
+      var html = '';
+      var tuntasCount = 0;
+      var rataList = [];
+
+      if (ROWS.length === 0) {
+        body.innerHTML = '<tr><td colspan="9" class="text-center py-8 text-slate-500">Tidak ada data pada filter ini.</td></tr>';
+        /* Ringkasan untuk kosong */
+        document.getElementById('meta-jumlah').textContent = '0 siswa';
+        document.getElementById('sum-tuntas').textContent = '0 (0%)';
+        document.getElementById('sum-remedial').textContent = '0 (0%)';
+        document.getElementById('sum-rata').textContent = '0,0';
+        document.getElementById('th-nilai').textContent = f.mapel === 'all' ? 'Rata-rata Nilai' : 'Nilai ' + f.mapel;
+        document.getElementById('meta-tahun').textContent = f.tahun;
+        document.getElementById('meta-semester').textContent = f.semester;
+        document.getElementById('meta-kelas').textContent = f.kelas === 'all' ? 'Semua Kelas (X – XII)' : f.kelas;
+        document.getElementById('meta-mapel').textContent = f.mapel === 'all' ? 'Semua Mata Pelajaran' : f.mapel;
+        document.getElementById('doc-kode').textContent = 'REF: LAP-AKD-' + f.tahun + '-' + f.semester + (f.kelas !== 'all' ? '-' + f.kelas.replace(/\s+/g, '-') : '');
+        return;
+      }
+
+      ROWS.forEach(function (s, i) {
+        var nilai = AK.avgNilai(s, f.mapel);
+        rataList.push(nilai);
+        var p = AK.predikat(nilai);
+        var tuntas = nilai >= 75;
+        var statusCls = tuntas ? 'text-emerald-800' : 'text-amber-800';
+        html += '<tr>' +
+          '<td class="text-center font-semibold tabular-nums">' + (i + 1) + '</td>' +
+          '<td class="font-mono tabular-nums">' + esc(s.nisn) + '</td>' +
+          '<td class="font-semibold">' + esc(s.nama) + '</td>' +
+          '<td>' + esc(s.kelas) + '</td>' +
+          '<td class="text-center font-bold tabular-nums">' + fmtID(nilai) + '</td>' +
+          '<td class="text-center tabular-nums">' + s.kehadiran + '%</td>' +
+          '<td class="text-center tabular-nums">' + (tuntas ? 'Ya' : 'Belum') + '</td>' +
+          '<td class="text-center font-bold">' + p + '</td>' +
+          '<td class="text-center font-bold ' + statusCls + '">' + (tuntas ? 'Tuntas' : 'Remedial') + '</td>' +
+        '</tr>';
+      });
+      body.innerHTML = html;
+
+      /* Update th-nilai label berdasarkan filter mapel */
+      document.getElementById('th-nilai').textContent = f.mapel === 'all' ? 'Rata-rata Nilai' : 'Nilai ' + f.mapel;
+
+      /* Ringkasan */
+      document.getElementById('meta-jumlah').textContent = ROWS.length + ' siswa';
+      var n = ROWS.length;
+      var tuntasCount = ROWS.filter(function (s) { return AK.avgNilai(s, f.mapel) >= 75; }).length;
+      document.getElementById('sum-tuntas').textContent = tuntasCount + ' (' + Math.round((tuntasCount / n) * 100) + '%)';
+      document.getElementById('sum-remedial').textContent = (n - tuntasCount) + ' (' + Math.round(((n - tuntasCount) / n) * 100) + '%)';
+      document.getElementById('sum-rata').textContent = fmtID(AK.avgNilai(ROWS[0], f.mapel)); // rata kelas dari siswa pertama (semua sama deterministik)
+      /* Rata rata seluruh: */
+      var totalRata = ROWS.reduce(function (sum, s) { return sum + AK.avgNilai(s, f.mapel); }, 0);
+      document.getElementById('sum-rata').textContent = fmtID(totalRata / n);
+
+      /* ================= SHORTCUT CTRL+P ================= */
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+          // biarkan browser menampilkan dialog print default
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
